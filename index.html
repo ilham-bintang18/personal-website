@@ -1,0 +1,2401 @@
+```html
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IB // ILHAM BINTANG — Visual Storytelling &amp; Color Grading</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Anton (Display), Plus Jakarta Sans (Body), Space Mono (Telemetry) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            midnight: '#0C0E36',
+            radialGlow: '#161A5E',
+            deepNavy: '#151854',
+            elevatedNavy: '#1C206E',
+            peach: '#FCE0BD',
+            goldPeach: '#F5C894',
+            ivoryWhite: '#FFFDF9',
+            lavenderSlate: '#B8BCE0',
+          },
+          fontFamily: {
+            display: ['Anton', 'Impact', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            mono: ['"Space Mono"', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* ==========================================================================
+       1. CV COLOR PALETTE DESIGN TOKENS & ARCHITECTURAL TELEMETRY GRID
+       ========================================================================== */
+    :root {
+      --bg-midnight: #0C0E36;
+      --bg-radial: #161A5E;
+      --bg-deep-navy: #151854;
+      --bg-elevated-navy: #1C206E;
+      --accent-peach: #FCE0BD;
+      --accent-gold-peach: #F5C894;
+      --text-ivory: #FFFDF9;
+      --text-muted: #B8BCE0;
+      --border-peach: rgba(252, 224, 189, 0.16);
+      --grid-line: rgba(252, 224, 189, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--bg-midnight);
+      background-image:
+        radial-gradient(circle at 50% 18%, rgba(22, 26, 94, 0.9) 0%, rgba(12, 14, 54, 1) 68%),
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 100% 100%, 56px 56px, 56px 56px;
+      color: var(--text-ivory);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .grid-overlay {
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 56px 56px;
+    }
+
+    /* Architectural Crosshair Corner Markers (+) */
+    .crosshair-box {
+      position: relative;
+      border: 1px solid var(--border-peach);
+    }
+    .crosshair-corner {
+      position: absolute;
+      width: 11px;
+      height: 11px;
+      pointer-events: none;
+      z-index: 15;
+    }
+    .crosshair-corner::before,
+    .crosshair-corner::after {
+      content: "";
+      position: absolute;
+      background-color: var(--accent-peach);
+    }
+    .crosshair-corner::before {
+      top: 5px;
+      left: 0;
+      width: 11px;
+      height: 1px;
+    }
+    .crosshair-corner::after {
+      top: 0;
+      left: 5px;
+      width: 1px;
+      height: 11px;
+    }
+    .cc-tl { top: -6px; left: -6px; }
+    .cc-tr { top: -6px; right: -6px; }
+    .cc-bl { bottom: -6px; left: -6px; }
+    .cc-br { bottom: -6px; right: -6px; }
+
+    /* Giant Display Outlines */
+    .text-stroke-ivory {
+      color: transparent;
+      -webkit-text-stroke: 1.5px rgba(253, 247, 239, 0.12);
+    }
+    .text-stroke-peach {
+      color: transparent;
+      -webkit-text-stroke: 1.5px rgba(252, 224, 189, 0.28);
+    }
+
+    /* ==========================================================================
+       2. 3D INTERACTIVE COLOR MONITOR & REAL-TIME LUT GRADES
+       ========================================================================== */
+    .perspective-stage {
+      perspective: 1200px;
+    }
+
+    .monitor-3d-card {
+      transform-style: preserve-3d;
+      transition: transform 0.12s ease-out, border-color 0.3s ease, box-shadow 0.3s ease;
+      will-change: transform;
+    }
+
+    .monitor-glare {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      border-radius: inherit;
+      background: radial-gradient(circle at 50% 50%, rgba(252, 224, 189, 0.22), transparent 65%);
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      z-index: 20;
+    }
+
+    .monitor-3d-card:hover .monitor-glare {
+      opacity: 1;
+    }
+
+    /* Real-time CSS LUT Color Grade Filters */
+    .grade-img {
+      transition: filter 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.5s ease;
+    }
+    .lut-final {
+      filter: contrast(1.08) saturate(1.12);
+    }
+    .lut-raw {
+      filter: contrast(0.76) saturate(0.42) brightness(1.08);
+    }
+    .lut-peach {
+      filter: contrast(1.14) saturate(1.22) sepia(0.24) brightness(1.02);
+    }
+    .lut-navy {
+      filter: contrast(1.22) saturate(1.06) hue-rotate(-10deg) brightness(0.94);
+    }
+
+    /* Pulse indicator */
+    @keyframes telemetryPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.35; transform: scale(0.75); }
+    }
+    .pulse-peach {
+      animation: telemetryPulse 1.6s infinite ease-in-out;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0C0E36;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1C206E;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #FCE0BD;
+    }
+  </style>
+</head>
+<body id="top" class="grid-overlay text-ivoryWhite selection:bg-peach selection:text-midnight">
+
+  <!-- ========================================================================
+       1. STICKY EDITORIAL TELEMETRY HEADER
+       ======================================================================== -->
+  <header class="sticky top-0 z-50 w-full bg-midnight/90 backdrop-blur-md border-b border-peach/15">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <!-- Top-Left Brand Mark: Solid #FCE0BD square badge with bold #0C0E36 "IB" -->
+      <a href="#top" class="inline-flex items-center gap-3 group">
+        <span class="w-9 h-9 rounded-md bg-peach text-midnight font-display text-xl tracking-wider flex items-center justify-center shadow-[0_0_16px_rgba(252,224,189,0.35)] transition-transform group-hover:scale-105">
+          IB
+        </span>
+        <span class="font-mono text-xs sm:text-sm font-bold tracking-widest text-ivoryWhite uppercase">
+          ILHAM BINTANG
+        </span>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-7">
+        <a href="#gallery" class="font-mono text-xs tracking-widest text-lavenderSlate hover:text-peach transition-colors uppercase">VISUAL ARCHIVE</a>
+        <a href="#profile" class="font-mono text-xs tracking-widest text-lavenderSlate hover:text-peach transition-colors uppercase">PROFILE</a>
+        <a href="#qualifications" class="font-mono text-xs tracking-widest text-lavenderSlate hover:text-peach transition-colors uppercase">QUALIFICATIONS</a>
+        <a href="#projects" class="font-mono text-xs tracking-widest text-lavenderSlate hover:text-peach transition-colors uppercase">EXPERIENCE</a>
+        <a href="#education" class="font-mono text-xs tracking-widest text-lavenderSlate hover:text-peach transition-colors uppercase">EDUCATION</a>
+      </nav>
+
+      <!-- Right Actions: Warm Peach CTA + Mobile Menu Toggle -->
+      <div class="flex items-center gap-3">
+        <a href="#contact" class="inline-flex items-center gap-2 bg-peach text-midnight font-mono text-xs font-bold tracking-widest uppercase px-4 py-2.5 rounded-md hover:bg-goldPeach transition-all shadow-[0_0_20px_rgba(252,224,189,0.28)]">
+          <span>CONTACT</span>
+          <svg class="w-3.5 h-3.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M3 13L13 3M13 3H6M13 3V10" />
+          </svg>
+        </a>
+
+        <button id="mobileMenuBtn" type="button" aria-label="Toggle Menu" aria-expanded="false" class="lg:hidden p-2.5 rounded-md border border-peach/25 bg-deepNavy text-ivoryWhite hover:border-peach">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Navigation -->
+    <div id="mobileNavPanel" class="hidden lg:hidden bg-deepNavy border-b border-peach/20 px-4 py-4">
+      <div class="flex flex-col space-y-2 font-mono text-xs tracking-widest uppercase">
+        <a href="#gallery" class="mobile-nav-link py-2 px-3 rounded hover:bg-midnight text-ivoryWhite">01 // VISUAL ARCHIVE</a>
+        <a href="#profile" class="mobile-nav-link py-2 px-3 rounded hover:bg-midnight text-ivoryWhite">02 // PROFILE &amp; STATS</a>
+        <a href="#qualifications" class="mobile-nav-link py-2 px-3 rounded hover:bg-midnight text-ivoryWhite">03 // CORE QUALIFICATIONS</a>
+        <a href="#projects" class="mobile-nav-link py-2 px-3 rounded hover:bg-midnight text-ivoryWhite">04 // PROJECTS &amp; EXPERIENCE</a>
+        <a href="#education" class="mobile-nav-link py-2 px-3 rounded hover:bg-midnight text-ivoryWhite">05 // EDUCATION</a>
+        <a href="#contact" class="mobile-nav-link py-2 px-3 rounded hover:bg-midnight text-peach font-bold">06 // CONTACT TERMINAL</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       2. HERO SECTION WITH GIANT KINETIC MARQUEE & 3D COLOR MONITOR
+       ======================================================================== -->
+  <section class="relative min-h-[calc(100vh-4rem)] flex flex-col justify-between overflow-hidden pt-6 sm:pt-10">
+    <!-- Ambient Radial Glow (#161A5E) -->
+    <div class="pointer-events-none absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[80vw] h-[80vw] max-w-[860px] max-h-[860px] rounded-full bg-radialGlow opacity-80 blur-3xl"></div>
+
+    <!-- Giant Background Kinetic Marquee Text (Scrolling Left) -->
+    <div aria-hidden="true" class="pointer-events-none absolute top-[40%] left-0 w-full -translate-y-1/2 overflow-hidden z-0 select-none">
+      <div id="heroBgMarquee" class="flex w-max will-change-transform">
+        <div class="flex items-center font-display text-[6.5rem] sm:text-[10rem] lg:text-[13.5rem] leading-none uppercase tracking-tight whitespace-nowrap pr-8">
+          <span class="text-ivoryWhite/[0.06]">ILHAM BINTANG</span>
+          <span class="text-stroke-peach mx-5">•</span>
+          <span class="text-peach/25">IB</span>
+          <span class="text-stroke-peach mx-5">•</span>
+          <span class="text-stroke-ivory">VISUAL STORYTELLING</span>
+          <span class="text-stroke-peach mx-5">•</span>
+          <span class="text-ivoryWhite/[0.06]">COLOR GRADING</span>
+          <span class="text-stroke-peach mx-5">•</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hero Two-Column Editorial Container -->
+    <div class="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 my-auto py-8 lg:py-12">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+        <!-- Left Column: Editorial Headline, Subtitle & CTAs -->
+        <div class="lg:col-span-6 space-y-6">
+          <!-- Status Pill -->
+          <div class="inline-flex flex-wrap items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-deepNavy border border-peach/25">
+            <span class="w-2 h-2 rounded-full bg-peach pulse-peach shadow-[0_0_8px_#FCE0BD]"></span>
+            <span class="font-mono text-[11px] sm:text-xs tracking-widest text-ivoryWhite uppercase">
+              AVAILABLE FOR FREELANCE &amp; INTERNSHIPS // PURWOKERTO, ID
+            </span>
+          </div>
+
+          <!-- Display Headline -->
+          <h1 class="font-display text-5xl sm:text-7xl xl:text-[5.5rem] uppercase leading-[0.94] tracking-tight text-ivoryWhite">
+            CRAFTING <span class="text-peach">CINEMATIC FRAMES</span> &amp; CLEAR STORIES
+          </h1>
+
+          <!-- Subtitle -->
+          <p class="text-base sm:text-lg text-lavenderSlate leading-relaxed max-w-xl">
+            English Literature Undergraduate at Universitas Muhammadiyah Purwokerto — blending DaVinci Resolve color grading, photography, and cross-cultural English communication.
+          </p>
+
+          <!-- CTAs -->
+          <div class="flex flex-wrap items-center gap-4 pt-2">
+            <a href="#gallery" class="inline-flex items-center justify-center gap-2.5 bg-peach text-midnight font-mono text-xs sm:text-sm font-bold tracking-widest uppercase px-6 py-3.5 rounded-lg hover:bg-goldPeach transition-all shadow-[0_0_24px_rgba(252,224,189,0.3)]">
+              <span>EXPLORE VISUAL ARCHIVE</span>
+              <svg class="w-4 h-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10 4v12m0 0l-5-5m5 5l5-5" />
+              </svg>
+            </a>
+
+            <label for="localPhotoInput" class="inline-flex items-center justify-center gap-2 bg-deepNavy/80 hover:bg-elevatedNavy text-peach border border-peach font-mono text-xs sm:text-sm font-bold tracking-widest uppercase px-5 py-3.5 rounded-lg transition-all cursor-pointer">
+              <svg class="w-4 h-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a2 2 0 002 2h8a2 2 0 002-2v-1M12 10l-2-2m0 0l-2 2m2-2v7" />
+              </svg>
+              <span>LOAD MY PHOTOS (.JPG)</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Hidden Multi-File Photo Uploader Input -->
+        <input id="localPhotoInput" type="file" accept="image/*" multiple class="hidden" />
+
+        <!-- Right Column: 3D Cursor-Tilt Interactive Color Grading Monitor Card -->
+        <div class="lg:col-span-6 flex flex-col items-center">
+          <div class="perspective-stage w-full max-w-[500px]">
+            <article id="monitorCard" class="monitor-3d-card relative w-full bg-deepNavy border border-peach/25 hover:border-peach/70 rounded-2xl p-4 sm:p-5 shadow-[0_28px_70px_rgba(5,6,28,0.92)] cursor-grab active:cursor-grabbing select-none">
+              <!-- Corner Crosshairs (+) -->
+              <span class="crosshair-corner cc-tl"></span>
+              <span class="crosshair-corner cc-tr"></span>
+              <span class="crosshair-corner cc-bl"></span>
+              <span class="crosshair-corner cc-br"></span>
+
+              <!-- Dynamic Cursor Light Glare -->
+              <div id="monitorGlare" class="monitor-glare"></div>
+
+              <!-- Monitor Header Bar -->
+              <div class="flex items-center justify-between gap-2 font-mono text-[11px] tracking-widest uppercase mb-3">
+                <span class="inline-flex items-center gap-2 text-ivoryWhite font-bold">
+                  <span class="w-2 h-2 rounded-full bg-peach animate-pulse"></span>
+                  IB // COLOR MONITOR
+                </span>
+                <div class="flex items-center gap-2">
+                  <label for="localPhotoInput" title="Load your local .JPG files directly into this monitor" class="px-2 py-0.5 rounded bg-peach text-midnight hover:bg-goldPeach font-bold text-[10px] cursor-pointer transition-colors">
+                    + LOAD .JPG
+                  </label>
+                  <span id="monitorResBadge" class="px-2 py-0.5 rounded bg-midnight border border-peach/30 text-peach text-[10px]">
+                    4K RAW • 24FPS
+                  </span>
+                </div>
+              </div>
+
+              <!-- Live Photo Viewport with HUD Overlays -->
+              <div class="relative rounded-xl overflow-hidden border border-peach/20 bg-midnight aspect-[4/3]">
+                <img
+                  id="monitorPhoto"
+                  data-frame-idx="0"
+                  alt="Dusk Telemetry & Grid — Color Grading Monitor Preview"
+                  class="grade-img lut-final w-full h-full object-cover"
+                />
+
+                <!-- Viewfinder Rule-of-Thirds & HUD Overlay -->
+                <div class="pointer-events-none absolute inset-0 flex flex-col justify-between p-3 bg-gradient-to-t from-midnight/85 via-transparent to-midnight/50">
+                  <!-- Top HUD Readout -->
+                  <div class="flex items-center justify-between font-mono text-[10px] text-peach tracking-wider">
+                    <span id="monitorFrameCode" class="bg-midnight/75 px-2 py-0.5 rounded border border-peach/25">
+                      FRM-01 // 1000076769.jpeg
+                    </span>
+                    <span id="monitorLutReadout" class="bg-midnight/75 px-2 py-0.5 rounded border border-peach/25">
+                      LUT: FINAL GRADE
+                    </span>
+                  </div>
+
+                  <!-- Center Reticle Crosshair -->
+                  <div class="self-center opacity-55">
+                    <svg class="w-7 h-7 text-peach" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.2">
+                      <line x1="14" y1="2" x2="14" y2="10" />
+                      <line x1="14" y1="18" x2="14" y2="26" />
+                      <line x1="2" y1="14" x2="10" y2="14" />
+                      <line x1="18" y1="14" x2="26" y2="14" />
+                    </svg>
+                  </div>
+
+                  <!-- Bottom HUD: Live Timecode + Waveform/Histogram SVG Bars -->
+                  <div class="flex items-end justify-between gap-3">
+                    <div>
+                      <div id="monitorTitle" class="font-display text-lg sm:text-xl tracking-wide text-ivoryWhite uppercase leading-tight">
+                        DUSK TELEMETRY &amp; GRID
+                      </div>
+                      <div id="monitorTimecode" class="font-mono text-[10px] text-peach tracking-widest mt-0.5">
+                        TC 01:14:22:08 • DAVINCI YRGB
+                      </div>
+                    </div>
+
+                    <!-- Mini Waveform / Histogram SVG Bars -->
+                    <svg class="w-24 h-9 bg-midnight/80 rounded border border-peach/25 p-1 shrink-0" viewBox="0 0 96 32" fill="none" aria-label="Color Histogram Waveform">
+                      <rect x="4" y="18" width="4" height="10" fill="#C5C3D9" fill-opacity="0.7" />
+                      <rect x="11" y="12" width="4" height="16" fill="#FCE0BD" fill-opacity="0.8" />
+                      <rect x="18" y="8" width="4" height="20" fill="#FCE0BD" />
+                      <rect x="25" y="14" width="4" height="14" fill="#F5C894" />
+                      <rect x="32" y="6" width="4" height="22" fill="#FCE0BD" />
+                      <rect x="39" y="10" width="4" height="18" fill="#C5C3D9" fill-opacity="0.85" />
+                      <rect x="46" y="16" width="4" height="12" fill="#FCE0BD" fill-opacity="0.75" />
+                      <rect x="53" y="9" width="4" height="19" fill="#F5C894" />
+                      <rect x="60" y="5" width="4" height="23" fill="#FCE0BD" />
+                      <rect x="67" y="13" width="4" height="15" fill="#C5C3D9" />
+                      <rect x="74" y="11" width="4" height="17" fill="#FCE0BD" fill-opacity="0.9" />
+                      <rect x="81" y="17" width="4" height="11" fill="#F5C894" fill-opacity="0.8" />
+                      <rect x="88" y="21" width="4" height="7" fill="#C5C3D9" fill-opacity="0.6" />
+                    </svg>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Frame Selector Pills (01 through 06) -->
+              <div class="mt-3.5">
+                <div class="flex items-center justify-between font-mono text-[10px] tracking-widest text-lavenderSlate uppercase mb-1.5">
+                  <span>SELECT FRAME (01–06)</span>
+                  <span>TILT MONITOR TO INSPECT</span>
+                </div>
+                <div class="grid grid-cols-6 gap-1.5" role="group" aria-label="Select Photograph Frame">
+                  <button type="button" data-frame="0" class="frame-pill active py-1.5 rounded bg-peach text-midnight font-mono text-xs font-bold border border-peach cursor-pointer transition-all">01</button>
+                  <button type="button" data-frame="1" class="frame-pill py-1.5 rounded bg-midnight text-lavenderSlate hover:text-ivoryWhite font-mono text-xs font-bold border border-peach/20 cursor-pointer transition-all">02</button>
+                  <button type="button" data-frame="2" class="frame-pill py-1.5 rounded bg-midnight text-lavenderSlate hover:text-ivoryWhite font-mono text-xs font-bold border border-peach/20 cursor-pointer transition-all">03</button>
+                  <button type="button" data-frame="3" class="frame-pill py-1.5 rounded bg-midnight text-lavenderSlate hover:text-ivoryWhite font-mono text-xs font-bold border border-peach/20 cursor-pointer transition-all">04</button>
+                  <button type="button" data-frame="4" class="frame-pill py-1.5 rounded bg-midnight text-lavenderSlate hover:text-ivoryWhite font-mono text-xs font-bold border border-peach/20 cursor-pointer transition-all">05</button>
+                  <button type="button" data-frame="5" class="frame-pill py-1.5 rounded bg-midnight text-lavenderSlate hover:text-ivoryWhite font-mono text-xs font-bold border border-peach/20 cursor-pointer transition-all">06</button>
+                </div>
+              </div>
+
+              <!-- Interactive LUT Grade Switcher Buttons -->
+              <div class="mt-3">
+                <div class="font-mono text-[10px] tracking-widest text-lavenderSlate uppercase mb-1.5">
+                  DAVINCI LUT GRADE SWITCHER
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5" role="group" aria-label="Select Color Grading LUT">
+                  <button type="button" data-lut="lut-final" data-lut-name="FINAL GRADE" class="lut-btn active py-1.5 px-2 rounded bg-peach text-midnight font-mono text-[10px] font-bold tracking-wider uppercase border border-peach cursor-pointer transition-all">
+                    FINAL GRADE
+                  </button>
+                  <button type="button" data-lut="lut-raw" data-lut-name="RAW LOG" class="lut-btn py-1.5 px-2 rounded bg-midnight text-lavenderSlate hover:text-ivoryWhite font-mono text-[10px] font-bold tracking-wider uppercase border border-peach/20 cursor-pointer transition-all">
+                    RAW LOG
+                  </button>
+                  <button type="button" data-lut="lut-peach" data-lut-name="PEACH WARMTH" class="lut-btn py-1.5 px-2 rounded bg-midnight text-lavenderSlate hover:text-ivoryWhite font-mono text-[10px] font-bold tracking-wider uppercase border border-peach/20 cursor-pointer transition-all">
+                    PEACH WARMTH
+                  </button>
+                  <button type="button" data-lut="lut-navy" data-lut-name="NAVY SHADOW" class="lut-btn py-1.5 px-2 rounded bg-midnight text-lavenderSlate hover:text-ivoryWhite font-mono text-[10px] font-bold tracking-wider uppercase border border-peach/20 cursor-pointer transition-all">
+                    NAVY SHADOW
+                  </button>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Bottom Tilted Warm Peach (#FCE0BD) Ticker Marquee (Scrolling Right, Accelerates on Scroll/Hold) -->
+    <div id="peachTickerBanner" title="Scroll or hold click/touch to accelerate ticker" class="relative z-20 w-[104%] -left-[2%] -rotate-1 bg-peach text-midnight border-y-2 border-midnight py-2.5 my-4 overflow-hidden cursor-pointer select-none shadow-[0_10px_30px_rgba(0,0,0,0.45)]">
+      <div id="peachTickerTrack" class="flex w-max will-change-transform">
+        <div class="flex items-center font-mono text-xs sm:text-sm font-bold tracking-widest uppercase whitespace-nowrap pr-6">
+          <span>DAVINCI RESOLVE</span>
+          <span class="mx-3">•</span>
+          <span>PHOTOGRAPHY</span>
+          <span class="mx-3">•</span>
+          <span>CINEMATIC COLOR GRADING</span>
+          <span class="mx-3">•</span>
+          <span>ENGLISH LITERATURE</span>
+          <span class="mx-3">•</span>
+          <span>PURWOKERTO</span>
+          <span class="mx-3">•</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       3. DEDICATED "VISUAL ARCHIVE // PHOTOGRAPHY & COLOR GRADING" (#gallery)
+       ======================================================================== -->
+  <section id="gallery" class="py-20 sm:py-28 border-b border-peach/15">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Section Header -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-12">
+        <div>
+          <span class="font-mono text-xs tracking-widest text-peach uppercase block mb-2">
+            01 // VISUAL ARCHIVE
+          </span>
+          <h2 class="font-display text-4xl sm:text-6xl uppercase tracking-tight text-ivoryWhite leading-none">
+            PHOTOGRAPHY &amp; <span class="text-peach">COLOR GRADING</span>
+          </h2>
+        </div>
+        <div class="flex flex-wrap items-center gap-3">
+          <label for="localPhotoInput" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-peach text-midnight hover:bg-goldPeach font-mono text-xs font-bold tracking-wider uppercase cursor-pointer transition-all shadow-[0_0_16px_rgba(252,224,189,0.25)]">
+            <svg class="w-4 h-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a2 2 0 002 2h8a2 2 0 002-2v-1M12 10l-2-2m0 0l-2 2m2-2v7" />
+            </svg>
+            <span>LOAD MY PHOTOS (.JPG)</span>
+          </label>
+          <span id="photoSourceStatus" class="font-mono text-[11px] text-lavenderSlate tracking-wider uppercase px-3 py-2 rounded-lg bg-deepNavy border border-peach/20">
+            MODE: SYNTHESIZED ARCHIVE + LOCAL FALLBACK
+          </span>
+        </div>
+      </div>
+
+      <!-- Editorial Asymmetric / Bento Gallery Grid (All 6 Uploaded Photographs) -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-6" id="galleryGrid">
+
+        <!-- FRM-01: 1000076773.jpg (Featured Wide 7-Col) -->
+        <article data-index="0" class="gallery-card crosshair-box lg:col-span-7 bg-deepNavy hover:bg-elevatedNavy rounded-2xl overflow-hidden group cursor-pointer transition-all">
+          <span class="crosshair-corner cc-tl"></span>
+          <span class="crosshair-corner cc-tr"></span>
+          <span class="crosshair-corner cc-bl"></span>
+          <span class="crosshair-corner cc-br"></span>
+
+          <div class="relative aspect-[16/11] overflow-hidden bg-midnight">
+            <img
+              data-archive-img="0"
+              alt="Dusk Telemetry & Grid — Telephoto Silhouette & Sunset Grade"
+              class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+            />
+            <div class="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between font-mono text-[11px]">
+              <span class="px-2.5 py-1 rounded bg-midnight/85 text-peach border border-peach/35 font-bold">
+                FRM-01
+              </span>
+              <span class="px-2.5 py-1 rounded bg-peach text-midnight font-bold uppercase opacity-95 group-hover:bg-goldPeach transition-colors">
+                INSPECT GRADE ↗
+              </span>
+            </div>
+          </div>
+
+          <div class="p-6">
+            <div class="font-mono text-xs text-peach tracking-wider uppercase mb-1">
+              Telephoto Silhouette &amp; Sunset Grade
+            </div>
+            <h3 class="font-display text-2xl sm:text-3xl text-ivoryWhite tracking-wide uppercase">
+              DUSK TELEMETRY &amp; GRID
+            </h3>
+            <p class="mt-2 text-sm text-lavenderSlate leading-relaxed">
+              Golden-amber sunset sky behind dark billowing clouds with glowing rim-light, silhouetting a tall lattice telecommunications tower and diagonal power cables.
+            </p>
+          </div>
+        </article>
+
+        <!-- FRM-02: 1000056970.jpg (5-Col) -->
+        <article data-index="1" class="gallery-card crosshair-box lg:col-span-5 bg-deepNavy hover:bg-elevatedNavy rounded-2xl overflow-hidden group cursor-pointer transition-all">
+          <span class="crosshair-corner cc-tl"></span>
+          <span class="crosshair-corner cc-tr"></span>
+          <span class="crosshair-corner cc-bl"></span>
+          <span class="crosshair-corner cc-br"></span>
+
+          <div class="relative aspect-[4/3] lg:aspect-[16/14] overflow-hidden bg-midnight">
+            <img
+              data-archive-img="1"
+              alt="Ascending Stone Archway — Architectural Symmetry & Film Grain"
+              class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+            />
+            <div class="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between font-mono text-[11px]">
+              <span class="px-2.5 py-1 rounded bg-midnight/85 text-peach border border-peach/35 font-bold">
+                FRM-02
+              </span>
+              <span class="px-2.5 py-1 rounded bg-peach text-midnight font-bold uppercase opacity-95 group-hover:bg-goldPeach transition-colors">
+                INSPECT GRADE ↗
+              </span>
+            </div>
+          </div>
+
+          <div class="p-6">
+            <div class="font-mono text-xs text-peach tracking-wider uppercase mb-1">
+              Architectural Symmetry &amp; Film Grain
+            </div>
+            <h3 class="font-display text-2xl sm:text-3xl text-ivoryWhite tracking-wide uppercase">
+              ASCENDING STONE ARCHWAY
+            </h3>
+            <p class="mt-2 text-sm text-lavenderSlate leading-relaxed">
+              Symmetrical low-angle perspective looking up steep weathered grey-stone temple stairs flanked by handrails toward a narrow stepped stone portal and bright sky.
+            </p>
+          </div>
+        </article>
+
+        <!-- FRM-03: 1000033249.jpg (4-Col) -->
+        <article data-index="2" class="gallery-card crosshair-box lg:col-span-4 bg-deepNavy hover:bg-elevatedNavy rounded-2xl overflow-hidden group cursor-pointer transition-all">
+          <span class="crosshair-corner cc-tl"></span>
+          <span class="crosshair-corner cc-br"></span>
+
+          <div class="relative aspect-[4/4.5] overflow-hidden bg-midnight">
+            <img
+              data-archive-img="2"
+              alt="Karst Peak & Teal Zenith — Natural Light & Teal-Cyan Grade"
+              class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+            />
+            <div class="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between font-mono text-[11px]">
+              <span class="px-2.5 py-1 rounded bg-midnight/85 text-peach border border-peach/35 font-bold">
+                FRM-03
+              </span>
+              <span class="px-2.5 py-1 rounded bg-peach text-midnight font-bold uppercase">
+                INSPECT ↗
+              </span>
+            </div>
+          </div>
+
+          <div class="p-6">
+            <div class="font-mono text-xs text-peach tracking-wider uppercase mb-1">
+              Natural Light &amp; Teal-Cyan Grade
+            </div>
+            <h3 class="font-display text-2xl text-ivoryWhite tracking-wide uppercase">
+              KARST PEAK &amp; TEAL ZENITH
+            </h3>
+            <p class="mt-2 text-sm text-lavenderSlate leading-relaxed">
+              Deep cinematic teal-blue sky gradient framing a rugged sun-lit limestone cliff crag with a dark cave recess and climbing dark green foliage.
+            </p>
+          </div>
+        </article>
+
+        <!-- FRM-04: 1000033247.jpg (4-Col) -->
+        <article data-index="3" class="gallery-card crosshair-box lg:col-span-4 bg-deepNavy hover:bg-elevatedNavy rounded-2xl overflow-hidden group cursor-pointer transition-all">
+          <span class="crosshair-corner cc-tl"></span>
+          <span class="crosshair-corner cc-br"></span>
+
+          <div class="relative aspect-[4/4.5] overflow-hidden bg-midnight">
+            <img
+              data-archive-img="3"
+              alt="Twin Ridge & Crimson Flora — Depth of Field & Landscape Framing"
+              class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+            />
+            <div class="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between font-mono text-[11px]">
+              <span class="px-2.5 py-1 rounded bg-midnight/85 text-peach border border-peach/35 font-bold">
+                FRM-04
+              </span>
+              <span class="px-2.5 py-1 rounded bg-peach text-midnight font-bold uppercase">
+                INSPECT ↗
+              </span>
+            </div>
+          </div>
+
+          <div class="p-6">
+            <div class="font-mono text-xs text-peach tracking-wider uppercase mb-1">
+              Depth of Field &amp; Landscape Framing
+            </div>
+            <h3 class="font-display text-2xl text-ivoryWhite tracking-wide uppercase">
+              TWIN RIDGE &amp; CRIMSON FLORA
+            </h3>
+            <p class="mt-2 text-sm text-lavenderSlate leading-relaxed">
+              High-altitude mountain vista with twin jagged sunlit rock peaks framed in the foreground by soft-focus crimson-red blossoms and sunlit green leaves.
+            </p>
+          </div>
+        </article>
+
+        <!-- FRM-05: 1000004291.jpg (4-Col) -->
+        <article data-index="4" class="gallery-card crosshair-box lg:col-span-4 bg-deepNavy hover:bg-elevatedNavy rounded-2xl overflow-hidden group cursor-pointer transition-all">
+          <span class="crosshair-corner cc-tl"></span>
+          <span class="crosshair-corner cc-br"></span>
+
+          <div class="relative aspect-[4/4.5] overflow-hidden bg-midnight">
+            <img
+              data-archive-img="4"
+              alt="Fluorescent Aisles & Afternoon Glare — Artificial Lighting & Halation Grade"
+              class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+            />
+            <div class="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between font-mono text-[11px]">
+              <span class="px-2.5 py-1 rounded bg-midnight/85 text-peach border border-peach/35 font-bold">
+                FRM-05
+              </span>
+              <span class="px-2.5 py-1 rounded bg-peach text-midnight font-bold uppercase">
+                INSPECT ↗
+              </span>
+            </div>
+          </div>
+
+          <div class="p-6">
+            <div class="font-mono text-xs text-peach tracking-wider uppercase mb-1">
+              Artificial Lighting &amp; Halation Grade
+            </div>
+            <h3 class="font-display text-2xl text-ivoryWhite tracking-wide uppercase">
+              FLUORESCENT AISLES &amp; GLARE
+            </h3>
+            <p class="mt-2 text-sm text-lavenderSlate leading-relaxed">
+              Warm nostalgic Indonesian minimarket interior with perspective rows of glowing fluorescent tube lights, blue shopping basket, and afternoon window glare.
+            </p>
+          </div>
+        </article>
+
+        <!-- FRM-06: 1000006279.jpg (Full-Width Panorama Banner Card 12-Col) -->
+        <article data-index="5" class="gallery-card crosshair-box lg:col-span-12 bg-deepNavy hover:bg-elevatedNavy rounded-2xl overflow-hidden group cursor-pointer transition-all">
+          <span class="crosshair-corner cc-tl"></span>
+          <span class="crosshair-corner cc-tr"></span>
+          <span class="crosshair-corner cc-bl"></span>
+          <span class="crosshair-corner cc-br"></span>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12">
+            <div class="relative lg:col-span-7 aspect-[16/10] lg:aspect-auto lg:min-h-[340px] overflow-hidden bg-midnight">
+              <img
+                data-archive-img="5"
+                alt="Violet Hour Rural Corridor — Blue Hour & Magenta Gradient"
+                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+              <div class="absolute top-3.5 left-3.5 font-mono text-[11px]">
+                <span class="px-2.5 py-1 rounded bg-midnight/85 text-peach border border-peach/35 font-bold">
+                  FRM-06
+                </span>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 p-6 sm:p-8 flex flex-col justify-between">
+              <div>
+                <div class="font-mono text-xs text-peach tracking-widest uppercase mb-2">
+                  Blue Hour &amp; Magenta Gradient
+                </div>
+                <h3 class="font-display text-3xl sm:text-4xl text-ivoryWhite tracking-wide uppercase">
+                  VIOLET HOUR RURAL CORRIDOR
+                </h3>
+                <p class="mt-3 text-sm sm:text-base text-lavenderSlate leading-relaxed">
+                  Twilight blue-hour landscape with a deep indigo-violet upper sky transitioning into a glowing magenta-pink horizon, silhouettes of roadside trees, wooden utility poles, and a quiet asphalt road.
+                </p>
+              </div>
+
+              <div class="mt-6 pt-4 border-t border-peach/15 flex items-center justify-between">
+                <span class="font-mono text-xs text-lavenderSlate">FILE // 1000006279.JPG</span>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-peach text-midnight font-mono text-xs font-bold uppercase group-hover:bg-goldPeach transition-colors">
+                  OPEN LIGHTBOX ↗
+                </span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       4. PROFILE SUMMARY & TELEMETRY STATS ("02 // PROFILE & TELEMETRY")
+       ======================================================================== -->
+  <section id="profile" class="py-20 sm:py-28 border-b border-peach/15">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-12">
+        <span class="font-mono text-xs tracking-widest text-peach uppercase block mb-2">
+          02 // PROFILE SUMMARY &amp; TELEMETRY
+        </span>
+        <h2 class="font-display text-4xl sm:text-6xl uppercase tracking-tight text-ivoryWhite leading-none">
+          DIRECTOR <span class="text-peach">DOSSIER</span>
+        </h2>
+      </div>
+
+      <!-- Profile Bio Dossier -->
+      <div class="crosshair-box bg-deepNavy rounded-2xl p-6 sm:p-10 mb-8">
+        <span class="crosshair-corner cc-tl"></span>
+        <span class="crosshair-corner cc-tr"></span>
+        <span class="crosshair-corner cc-bl"></span>
+        <span class="crosshair-corner cc-br"></span>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-xs tracking-widest text-peach uppercase mb-4">
+          <span>IB // ILHAM BINTANG — EXECUTIVE SUMMARY</span>
+          <span>ENGLISH LITERATURE &amp; VISUAL MEDIA</span>
+        </div>
+
+        <p class="text-base sm:text-xl text-ivoryWhite leading-relaxed">
+          Detail-oriented English Literature undergraduate at Universitas Muhammadiyah Purwokerto with hands-on experience in photography, videography, cinematic color grading, and cross-cultural English communication. Skilled in DaVinci Resolve post-production workflows, visual storytelling, and clear written expression. Eager to contribute creative visual media and strong communication skills to internships, freelance commissions, and collaborative projects.
+        </p>
+      </div>
+
+      <!-- Quick Telemetry Stat Cards (4 Columns) -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="crosshair-box bg-deepNavy hover:bg-elevatedNavy p-6 rounded-xl transition-colors">
+          <span class="crosshair-corner cc-tl"></span>
+          <span class="crosshair-corner cc-br"></span>
+          <span class="font-mono text-[11px] tracking-widest text-lavenderSlate uppercase block">
+            LOCATION
+          </span>
+          <div class="font-display text-2xl sm:text-3xl text-peach tracking-wide mt-2 uppercase">
+            Purwokerto, Central Java
+          </div>
+          <span class="font-mono text-[11px] text-ivoryWhite/80 mt-1 block">Indonesia (UTC+7)</span>
+        </div>
+
+        <div class="crosshair-box bg-deepNavy hover:bg-elevatedNavy p-6 rounded-xl transition-colors">
+          <span class="crosshair-corner cc-tl"></span>
+          <span class="crosshair-corner cc-br"></span>
+          <span class="font-mono text-[11px] tracking-widest text-lavenderSlate uppercase block">
+            PRIMARY SUITE
+          </span>
+          <div class="font-display text-2xl sm:text-3xl text-peach tracking-wide mt-2 uppercase">
+            DaVinci Resolve / MOV &amp; RAW
+          </div>
+          <span class="font-mono text-[11px] text-ivoryWhite/80 mt-1 block">Post-Production &amp; Grading</span>
+        </div>
+
+        <div class="crosshair-box bg-deepNavy hover:bg-elevatedNavy p-6 rounded-xl transition-colors">
+          <span class="crosshair-corner cc-tl"></span>
+          <span class="crosshair-corner cc-br"></span>
+          <span class="font-mono text-[11px] tracking-widest text-lavenderSlate uppercase block">
+            LANGUAGES
+          </span>
+          <div class="font-display text-2xl sm:text-3xl text-peach tracking-wide mt-2 uppercase">
+            English &amp; Bahasa Indonesia
+          </div>
+          <span class="font-mono text-[11px] text-ivoryWhite/80 mt-1 block">Cross-Cultural Fluency</span>
+        </div>
+
+        <div class="crosshair-box bg-deepNavy hover:bg-elevatedNavy p-6 rounded-xl transition-colors">
+          <span class="crosshair-corner cc-tl"></span>
+          <span class="crosshair-corner cc-br"></span>
+          <span class="font-mono text-[11px] tracking-widest text-lavenderSlate uppercase block">
+            ACADEMIC TRACK
+          </span>
+          <div class="font-display text-2xl sm:text-3xl text-peach tracking-wide mt-2 uppercase">
+            B.A. English Literature &apos;30
+          </div>
+          <span class="font-mono text-[11px] text-ivoryWhite/80 mt-1 block">Univ. Muhammadiyah Purwokerto</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       5. CORE QUALIFICATIONS ("03 // CORE QUALIFICATIONS")
+       ======================================================================== -->
+  <section id="qualifications" class="py-20 sm:py-28 border-b border-peach/15">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+        <div>
+          <span class="font-mono text-xs tracking-widest text-peach uppercase block mb-2">
+            03 // CORE QUALIFICATIONS
+          </span>
+          <h2 class="font-display text-4xl sm:text-6xl uppercase tracking-tight text-ivoryWhite leading-none">
+            TECHNICAL &amp; CREATIVE <span class="text-peach">MATRIX</span>
+          </h2>
+        </div>
+        <p class="font-mono text-xs text-lavenderSlate tracking-wider uppercase">
+          IB SPEC // Q-01 TO Q-07
+        </p>
+      </div>
+
+      <!-- 7 Qualifications Bento Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-5">
+
+        <!-- Q-01 -->
+        <article class="crosshair-box lg:col-span-6 bg-deepNavy hover:bg-elevatedNavy p-6 rounded-xl transition-all group">
+          <span class="crosshair-corner cc-tl"></span>
+          <span class="crosshair-corner cc-br"></span>
+          <div class="flex items-center justify-between font-mono text-xs mb-3">
+            <span class="px-2.5 py-1 rounded bg-peach text-midnight font-bold">Q-01</span>
+            <span class="text-lavenderSlate uppercase tracking-widest">VIDEOGRAPHY &amp; EDITING</span>
+          </div>
+          <h3 class="text-lg sm:text-xl font-bold text-ivoryWhite group-hover:text-peach transition-colors">
+            Videography &amp; Editing — DaVinci Resolve, Shot Framing, Audio Syncing
+          </h3>
+        </article>
+
+        <!-- Q-02 -->
+        <article class="crosshair-box lg:col-span-6 bg-deepNavy hover:bg-elevatedNavy p-6 rounded-xl transition-all group">
+          <span class="crosshair-corner cc-tl"></span>
+          <span class="crosshair-corner cc-br"></span>
+          <div class="flex items-center justify-between font-mono text-xs mb-3">
+            <span class="px-2.5 py-1 rounded bg-peach text-midnight font-bold">Q-02</span>
+            <span class="text-lavenderSlate uppercase tracking-widest">COLOR SCIENCE</span>
+          </div>
+          <h3 class="text-lg sm:text-xl font-bold text-ivoryWhite group-hover:text-peach transition-colors">
+            Cinematic Color Grading &amp; Color Correction (RAW / MOV Workflows)
+          </h3>
+        </article>
+
+        <!-- Q-03 -->
+        <article class="crosshair-box lg:col-span-4 bg-deepNavy hover:bg-elevatedNavy p-6 rounded-xl transition-all group">
+          <span class="crosshair-corner cc-tl"></span>
+          <span class="crosshair-corner cc-br"></span>
+          <div class="flex items-center justify-between font-mono text-xs mb-3">
+            <span class="px-2.5 py-1 rounded bg-peach/15 text-peach border border-peach/35 font-bold">Q-03</span>
+            <span class="text-lavenderSlate uppercase tracking-widest">PHOTOGRAPHY</span>
+          </div>
+          <h3 class="text-lg font-bold text-ivoryWhite group-hover:text-peach transition-colors">
+            Digital Photography — Composition, Natural &amp; Artificial Lighting
+          </h3>
+        </article>
+
+        <!-- Q-04 -->
+        <article class="crosshair-box lg:col-span-4 bg-deepNavy hover:bg-elevatedNavy p-6 rounded-xl transition-all group">
+          <span class="crosshair-corner cc-tl"></span>
+          <span class="crosshair-corner cc-br"></span>
+          <div class="flex items-center justify-between font-mono text-xs mb-3">
+            <span class="px-2.5 py-1 rounded bg-peach/15 text-peach border border-peach/35 font-bold">Q-04</span>
+            <span class="text-lavenderSlate uppercase tracking-widest">COMMUNICATION</span>
+          </div>
+          <h3 class="text-lg font-bold text-ivoryWhite group-hover:text-peach transition-colors">
+            English Communication — Academic Writing, Reading &amp; Verbal Fluency
+          </h3>
+        </article>
+
+        <!-- Q-05 -->
+        <article class="crosshair-box lg:col-span-4 bg-deepNavy hover:bg-elevatedNavy p-6 rounded-xl transition-all group">
+          <span class="crosshair-corner cc-tl"></span>
+          <span class="crosshair-corner cc-br"></span>
+          <div class="flex items-center justify-between font-mono text-xs mb-3">
+            <span class="px-2.5 py-1 rounded bg-peach/15 text-peach border border-peach/35 font-bold">Q-05</span>
+            <span class="text-lavenderSlate uppercase tracking-widest">STORYTELLING</span>
+          </div>
+          <h3 class="text-lg font-bold text-ivoryWhite group-hover:text-peach transition-colors">
+            Visual Storytelling, Narrative Scriptwriting &amp; Content Structuring
+          </h3>
+        </article>
+
+        <!-- Q-06 -->
+        <article class="crosshair-box lg:col-span-6 bg-deepNavy hover:bg-elevatedNavy p-6 rounded-xl transition-all group">
+          <span class="crosshair-corner cc-tl"></span>
+          <span class="crosshair-corner cc-br"></span>
+          <div class="flex items-center justify-between font-mono text-xs mb-3">
+            <span class="px-2.5 py-1 rounded bg-peach/15 text-peach border border-peach/35 font-bold">Q-06</span>
+            <span class="text-lavenderSlate uppercase tracking-widest">GRAPHIC LAYOUT</span>
+          </div>
+          <h3 class="text-lg font-bold text-ivoryWhite group-hover:text-peach transition-colors">
+            Brand Identity &amp; Promotional Graphic Layout (Canva)
+          </h3>
+        </article>
+
+        <!-- Q-07 -->
+        <article class="crosshair-box lg:col-span-6 bg-deepNavy hover:bg-elevatedNavy p-6 rounded-xl transition-all group">
+          <span class="crosshair-corner cc-tl"></span>
+          <span class="crosshair-corner cc-br"></span>
+          <div class="flex items-center justify-between font-mono text-xs mb-3">
+            <span class="px-2.5 py-1 rounded bg-peach/15 text-peach border border-peach/35 font-bold">Q-07</span>
+            <span class="text-lavenderSlate uppercase tracking-widest">MEDIA ANALYSIS</span>
+          </div>
+          <h3 class="text-lg font-bold text-ivoryWhite group-hover:text-peach transition-colors">
+            Digital Media Analysis &amp; Social Listening (Talkwalker)
+          </h3>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       6. PROJECTS & CREATIVE EXPERIENCE ("04 // PROJECTS & CREATIVE EXPERIENCE")
+       ======================================================================== -->
+  <section id="projects" class="py-20 sm:py-28 border-b border-peach/15">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Header & Filter Tabs -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+        <div>
+          <span class="font-mono text-xs tracking-widest text-peach uppercase block mb-2">
+            04 // PROJECTS &amp; CREATIVE EXPERIENCE
+          </span>
+          <h2 class="font-display text-4xl sm:text-6xl uppercase tracking-tight text-ivoryWhite leading-none">
+            PRODUCTION <span class="text-peach">LOGBOOK</span>
+          </h2>
+        </div>
+
+        <!-- Category Filter Tabs (All / Freelance / Film & Media / Research) -->
+        <div class="flex flex-wrap gap-2" role="tablist" aria-label="Filter Creative Experience">
+          <button type="button" data-filter="all" class="proj-filter-btn active px-4 py-2 rounded-md font-mono text-xs font-bold tracking-widest uppercase bg-peach text-midnight border border-peach cursor-pointer transition-all">
+            ALL
+          </button>
+          <button type="button" data-filter="freelance" class="proj-filter-btn px-4 py-2 rounded-md font-mono text-xs font-bold tracking-widest uppercase bg-deepNavy text-lavenderSlate hover:text-ivoryWhite border border-peach/20 cursor-pointer transition-all">
+            FREELANCE
+          </button>
+          <button type="button" data-filter="film-media" class="proj-filter-btn px-4 py-2 rounded-md font-mono text-xs font-bold tracking-widest uppercase bg-deepNavy text-lavenderSlate hover:text-ivoryWhite border border-peach/20 cursor-pointer transition-all">
+            FILM &amp; MEDIA
+          </button>
+          <button type="button" data-filter="research" class="proj-filter-btn px-4 py-2 rounded-md font-mono text-xs font-bold tracking-widest uppercase bg-deepNavy text-lavenderSlate hover:text-ivoryWhite border border-peach/20 cursor-pointer transition-all">
+            RESEARCH
+          </button>
+        </div>
+      </div>
+
+      <!-- Experience Cards -->
+      <div class="space-y-6">
+
+        <!-- 2026 – Present: Freelance -->
+        <article data-category="freelance" class="project-card crosshair-box bg-deepNavy hover:border-peach/55 rounded-2xl p-6 sm:p-8 transition-all">
+          <span class="crosshair-corner cc-tl"></span>
+          <span class="crosshair-corner cc-tr"></span>
+          <span class="crosshair-corner cc-bl"></span>
+          <span class="crosshair-corner cc-br"></span>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-peach/15">
+            <div>
+              <div class="flex flex-wrap items-center gap-2.5 mb-2">
+                <span class="font-mono text-xs font-bold px-2.5 py-1 rounded bg-peach text-midnight uppercase">
+                  2026 – Present
+                </span>
+                <span class="font-mono text-xs tracking-widest text-peach uppercase">
+                  Independent / Upwork
+                </span>
+              </div>
+              <h3 class="text-xl sm:text-2xl font-bold text-ivoryWhite">
+                Freelance Videographer, Photographer &amp; Video Editor
+              </h3>
+            </div>
+            <span class="font-mono text-xs text-lavenderSlate uppercase">CATEGORY // FREELANCE</span>
+          </div>
+
+          <ul class="pt-5 space-y-3 text-sm sm:text-base text-lavenderSlate">
+            <li class="flex items-start gap-3">
+              <span class="font-mono text-xs text-peach mt-1">01//</span>
+              <span class="text-ivoryWhite">Edit and color grade interview-style and narrative video projects in DaVinci Resolve, managing raw MOV footage, audio syncing, and mood-driven color correction.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="font-mono text-xs text-peach mt-1">02//</span>
+              <span class="text-ivoryWhite">Capture composed still photography and dynamic video sequences, applying natural and artificial lighting techniques to strengthen visual storytelling.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="font-mono text-xs text-peach mt-1">03//</span>
+              <span class="text-ivoryWhite">Communicate project briefs, creative revisions, and delivery timelines clearly in English and Bahasa Indonesia.</span>
+            </li>
+          </ul>
+        </article>
+
+        <!-- August 2026: Film & Media -->
+        <article data-category="film-media" class="project-card crosshair-box bg-deepNavy hover:border-peach/55 rounded-2xl p-6 sm:p-8 transition-all">
+          <span class="crosshair-corner cc-tl"></span>
+          <span class="crosshair-corner cc-tr"></span>
+          <span class="crosshair-corner cc-bl"></span>
+          <span class="crosshair-corner cc-br"></span>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-peach/15">
+            <div>
+              <div class="flex flex-wrap items-center gap-2.5 mb-2">
+                <span class="font-mono text-xs font-bold px-2.5 py-1 rounded bg-peach/15 text-peach border border-peach/40 uppercase">
+                  August 2026
+                </span>
+                <span class="font-mono text-xs tracking-widest text-lavenderSlate uppercase">
+                  Independent Media Project
+                </span>
+              </div>
+              <h3 class="text-xl sm:text-2xl font-bold text-ivoryWhite">
+                Educational Short-Video Production — Youth &amp; Food Security
+              </h3>
+            </div>
+            <span class="font-mono text-xs text-lavenderSlate uppercase">CATEGORY // FILM &amp; MEDIA</span>
+          </div>
+
+          <ul class="pt-5 space-y-3 text-sm sm:text-base text-lavenderSlate">
+            <li class="flex items-start gap-3">
+              <span class="font-mono text-xs text-peach mt-1">01//</span>
+              <span class="text-ivoryWhite">Wrote the narrative script, planned shot lists, and produced a short-form educational video highlighting youth contributions to Indonesian food security and breadfruit (sukun) cultivation.</span>
+            </li>
+          </ul>
+        </article>
+
+        <!-- Nov 2026: Research -->
+        <article data-category="research" class="project-card crosshair-box bg-deepNavy hover:border-peach/55 rounded-2xl p-6 sm:p-8 transition-all">
+          <span class="crosshair-corner cc-tl"></span>
+          <span class="crosshair-corner cc-tr"></span>
+          <span class="crosshair-corner cc-bl"></span>
+          <span class="crosshair-corner cc-br"></span>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-peach/15">
+            <div>
+              <div class="flex flex-wrap items-center gap-2.5 mb-2">
+                <span class="font-mono text-xs font-bold px-2.5 py-1 rounded bg-peach/15 text-peach border border-peach/40 uppercase">
+                  Nov 2026
+                </span>
+                <span class="font-mono text-xs tracking-widest text-lavenderSlate uppercase">
+                  Universitas Muhammadiyah Purwokerto
+                </span>
+              </div>
+              <h3 class="text-xl sm:text-2xl font-bold text-ivoryWhite">
+                Digital Media &amp; Culture Visual Research Project
+              </h3>
+            </div>
+            <span class="font-mono text-xs text-lavenderSlate uppercase">CATEGORY // RESEARCH</span>
+          </div>
+
+          <ul class="pt-5 space-y-3 text-sm sm:text-base text-lavenderSlate">
+            <li class="flex items-start gap-3">
+              <span class="font-mono text-xs text-peach mt-1">01//</span>
+              <span class="text-ivoryWhite">Analyzed contemporary online cultural trends using Talkwalker social media monitoring and synthesized findings into a structured visual infographic.</span>
+            </li>
+          </ul>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       7. EDUCATION ("05 // EDUCATION")
+       ======================================================================== -->
+  <section id="education" class="py-20 sm:py-28 border-b border-peach/15">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-12">
+        <span class="font-mono text-xs tracking-widest text-peach uppercase block mb-2">
+          05 // EDUCATION
+        </span>
+        <h2 class="font-display text-4xl sm:text-6xl uppercase tracking-tight text-ivoryWhite leading-none">
+          ACADEMIC <span class="text-peach">BACKGROUND</span>
+        </h2>
+      </div>
+
+      <article class="crosshair-box bg-deepNavy rounded-2xl p-6 sm:p-10">
+        <span class="crosshair-corner cc-tl"></span>
+        <span class="crosshair-corner cc-tr"></span>
+        <span class="crosshair-corner cc-bl"></span>
+        <span class="crosshair-corner cc-br"></span>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div class="lg:col-span-4 bg-midnight border border-peach/20 rounded-xl p-5">
+            <span class="font-mono text-[11px] tracking-widest text-lavenderSlate uppercase block">
+              ENROLLMENT PERIOD
+            </span>
+            <div class="font-display text-3xl sm:text-4xl text-peach tracking-wide mt-1">
+              2026 – PRESENT
+            </div>
+            <div class="font-mono text-xs text-ivoryWhite mt-1">
+              Expected 2030
+            </div>
+            <div class="mt-4 pt-4 border-t border-peach/15 font-mono text-[11px] text-lavenderSlate">
+              DEGREE // S.S. (B.A.)
+            </div>
+          </div>
+
+          <div class="lg:col-span-8 space-y-4">
+            <div>
+              <h3 class="text-2xl sm:text-3xl font-bold text-ivoryWhite">
+                Bachelor of Arts (S.S.) in English Literature (Sastra Inggris)
+              </h3>
+              <p class="font-mono text-xs sm:text-sm text-peach tracking-wide mt-1.5">
+                Universitas Muhammadiyah Purwokerto — Purwokerto, Central Java
+              </p>
+            </div>
+
+            <div class="pt-4 border-t border-peach/15">
+              <h4 class="font-mono text-xs tracking-widest text-lavenderSlate uppercase mb-3">
+                RELEVANT COURSEWORK &amp; FOCUS
+              </h4>
+              <p class="text-sm sm:text-base text-ivoryWhite leading-relaxed mb-4">
+                Academic &amp; Creative English Writing, Cross-Cultural Communication, Digital Media &amp; Culture, and Digital Literacies.
+              </p>
+              <div class="flex flex-wrap gap-2 font-mono text-xs">
+                <span class="px-3 py-1.5 rounded-md bg-midnight border border-peach/20 text-ivoryWhite">Academic &amp; Creative English Writing</span>
+                <span class="px-3 py-1.5 rounded-md bg-midnight border border-peach/20 text-ivoryWhite">Cross-Cultural Communication</span>
+                <span class="px-3 py-1.5 rounded-md bg-midnight border border-peach/20 text-ivoryWhite">Digital Media &amp; Culture</span>
+                <span class="px-3 py-1.5 rounded-md bg-midnight border border-peach/20 text-ivoryWhite">Digital Literacies</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       8. CONTACT TERMINAL (#contact)
+       ======================================================================== -->
+  <footer id="contact" class="pt-20 sm:pt-28 pb-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-12">
+        <span class="font-mono text-xs tracking-widest text-peach uppercase block mb-2">
+          06 // CONTACT TERMINAL
+        </span>
+        <h2 class="font-display text-5xl sm:text-7xl uppercase tracking-tight text-ivoryWhite leading-none">
+          INITIATE <span class="text-peach">COLLABORATION</span>
+        </h2>
+      </div>
+
+      <!-- Contact Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-10">
+
+        <!-- Location -->
+        <div class="crosshair-box bg-deepNavy p-6 rounded-xl flex flex-col justify-between">
+          <span class="crosshair-corner cc-tl"></span>
+          <span class="crosshair-corner cc-br"></span>
+          <div>
+            <span class="font-mono text-[11px] tracking-widest text-lavenderSlate uppercase">LOCATION</span>
+            <p class="text-lg sm:text-xl font-bold text-ivoryWhite mt-2">
+              Purwokerto, Central Java, Indonesia
+            </p>
+          </div>
+          <div class="mt-6 font-mono text-xs text-peach">
+            BASE // PURWOKERTO, ID
+          </div>
+        </div>
+
+        <!-- Phone -->
+        <div class="crosshair-box bg-deepNavy p-6 rounded-xl flex flex-col justify-between">
+          <span class="crosshair-corner cc-tl"></span>
+          <span class="crosshair-corner cc-br"></span>
+          <div>
+            <span class="font-mono text-[11px] tracking-widest text-lavenderSlate uppercase">PHONE / WHATSAPP</span>
+            <a href="tel:+6281567671535" class="block text-lg sm:text-xl font-bold text-ivoryWhite hover:text-peach transition-colors mt-2">
+              +62 815-6767-1535
+            </a>
+          </div>
+          <div class="mt-6 flex flex-wrap items-center gap-2">
+            <a href="https://wa.me/6281567671535" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-md bg-peach text-midnight font-mono text-xs font-bold uppercase tracking-wider hover:bg-goldPeach transition-colors">
+              WHATSAPP
+            </a>
+            <button type="button" data-copy="+62 815-6767-1535" data-label="Phone number" class="copy-btn px-3.5 py-2 rounded-md bg-midnight border border-peach/30 hover:border-peach text-ivoryWhite font-mono text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer">
+              COPY PHONE
+            </button>
+          </div>
+        </div>
+
+        <!-- Email -->
+        <div class="crosshair-box bg-deepNavy p-6 rounded-xl flex flex-col justify-between">
+          <span class="crosshair-corner cc-tl"></span>
+          <span class="crosshair-corner cc-br"></span>
+          <div>
+            <span class="font-mono text-[11px] tracking-widest text-lavenderSlate uppercase">EMAIL</span>
+            <a href="mailto:ilhambintang376@gmail.com" class="block text-base sm:text-lg font-bold text-ivoryWhite hover:text-peach transition-colors mt-2 break-all">
+              ilhambintang376@gmail.com
+            </a>
+          </div>
+          <div class="mt-6 flex flex-wrap items-center gap-2">
+            <a href="mailto:ilhambintang376@gmail.com" class="px-3.5 py-2 rounded-md bg-peach text-midnight font-mono text-xs font-bold uppercase tracking-wider hover:bg-goldPeach transition-colors">
+              MAILTO
+            </a>
+            <button type="button" data-copy="ilhambintang376@gmail.com" data-label="Email address" class="copy-btn px-3.5 py-2 rounded-md bg-midnight border border-peach/30 hover:border-peach text-ivoryWhite font-mono text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer">
+              COPY EMAIL
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Quick-Action Links Bar -->
+      <div class="crosshair-box bg-deepNavy p-6 rounded-xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-12">
+        <span class="crosshair-corner cc-tl"></span>
+        <span class="crosshair-corner cc-tr"></span>
+        <div>
+          <span class="font-mono text-xs tracking-widest text-peach uppercase">IB // DIRECT PROFILES</span>
+          <p class="text-sm text-lavenderSlate mt-0.5">Open for freelance commissions, internships, and collaborative visual projects.</p>
+        </div>
+        <div class="flex flex-wrap gap-3">
+          <a href="#gallery" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-peach text-midnight hover:bg-goldPeach font-mono text-xs font-bold tracking-widest uppercase transition-all">
+            <span>PORTFOLIO</span>
+            <span>↗</span>
+          </a>
+          <a href="https://www.upwork.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-midnight border border-peach/35 hover:border-peach text-ivoryWhite hover:text-peach font-mono text-xs font-bold tracking-widest uppercase transition-all">
+            <span>UPWORK</span>
+            <span>↗</span>
+          </a>
+          <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-midnight border border-peach/35 hover:border-peach text-ivoryWhite hover:text-peach font-mono text-xs font-bold tracking-widest uppercase transition-all">
+            <span>LINKEDIN</span>
+            <span>↗</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Clean Footer Signed "IB // ILHAM BINTANG" -->
+      <div class="pt-6 border-t border-peach/15 flex flex-col sm:flex-row items-center justify-between gap-3 font-mono text-xs text-lavenderSlate">
+        <span class="font-bold text-peach tracking-widest">IB // ILHAM BINTANG</span>
+        <span>PHOTOGRAPHY • VIDEOGRAPHY • DAVINCI RESOLVE COLOR GRADING</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       9. INTERACTIVE LIGHTBOX MODAL (FOR VISUAL ARCHIVE FRAMES 01-06)
+       ======================================================================== -->
+  <div id="lightboxModal" role="dialog" aria-modal="true" aria-labelledby="lbTitle" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-midnight/95 backdrop-blur-md">
+    <div class="crosshair-box relative w-full max-w-5xl bg-deepNavy rounded-2xl overflow-hidden shadow-[0_32px_90px_rgba(0,0,0,0.9)]">
+      <span class="crosshair-corner cc-tl"></span>
+      <span class="crosshair-corner cc-tr"></span>
+      <span class="crosshair-corner cc-bl"></span>
+      <span class="crosshair-corner cc-br"></span>
+
+      <!-- Top Modal Bar -->
+      <div class="flex items-center justify-between px-5 py-3.5 bg-midnight border-b border-peach/20">
+        <div class="flex items-center gap-3 font-mono text-xs">
+          <span id="lbFrameBadge" class="px-2.5 py-0.5 rounded bg-peach text-midnight font-bold">FRM-01</span>
+          <span id="lbFileName" class="text-lavenderSlate hidden sm:inline">1000076773.jpg</span>
+        </div>
+
+        <button id="closeLightboxBtn" type="button" aria-label="Close Lightbox" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-deepNavy hover:bg-peach text-ivoryWhite hover:text-midnight border border-peach/30 font-mono text-xs font-bold uppercase transition-colors cursor-pointer">
+          <span>CLOSE [ESC]</span>
+        </button>
+      </div>
+
+      <!-- Modal Content Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12">
+        <!-- Full Image Stage -->
+        <div class="lg:col-span-8 bg-midnight flex items-center justify-center p-3 sm:p-5 max-h-[65vh] lg:max-h-[75vh]">
+          <img
+            id="lbImage"
+            alt="Selected Photograph Preview"
+            class="grade-img lut-final max-h-[60vh] lg:max-h-[68vh] w-auto max-w-full object-contain rounded-lg border border-peach/15"
+          />
+        </div>
+
+        <!-- Grading Notes & Log Comparison Controls -->
+        <div class="lg:col-span-4 p-6 flex flex-col justify-between border-t lg:border-t-0 lg:border-l border-peach/15">
+          <div>
+            <div id="lbCategory" class="font-mono text-xs text-peach tracking-wider uppercase mb-1.5">
+              Telephoto Silhouette &amp; Sunset Grade
+            </div>
+            <h3 id="lbTitle" class="font-display text-3xl text-ivoryWhite uppercase tracking-wide">
+              DUSK TELEMETRY &amp; GRID
+            </h3>
+            <p id="lbNotes" class="mt-3 text-sm text-lavenderSlate leading-relaxed">
+              Golden-amber sunset sky behind dark billowing clouds with glowing rim-light, silhouetting a tall lattice telecommunications tower and diagonal power cables.
+            </p>
+
+            <!-- Toggle Between Graded Look and Unprocessed Log View -->
+            <div class="mt-6 pt-5 border-t border-peach/15">
+              <span class="font-mono text-[10px] tracking-widest text-lavenderSlate uppercase block mb-2.5">
+                COMPARE RAW LOG VS GRADED
+              </span>
+              <div class="grid grid-cols-2 gap-2">
+                <button type="button" id="lbGradedBtn" class="py-2.5 px-3 rounded-lg bg-peach text-midnight font-mono text-xs font-bold uppercase border border-peach cursor-pointer transition-all">
+                  GRADED LOOK
+                </button>
+                <button type="button" id="lbLogBtn" class="py-2.5 px-3 rounded-lg bg-midnight text-lavenderSlate hover:text-ivoryWhite font-mono text-xs font-bold uppercase border border-peach/25 cursor-pointer transition-all">
+                  RAW LOG VIEW
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Previous / Next Frame Navigation -->
+          <div class="mt-6 pt-4 border-t border-peach/15 flex items-center justify-between gap-2">
+            <button type="button" id="lbPrevBtn" class="flex-1 py-2 px-3 rounded bg-midnight hover:bg-elevatedNavy border border-peach/25 text-ivoryWhite font-mono text-xs font-bold uppercase cursor-pointer transition-colors">
+              ← PREV FRAME
+            </button>
+            <button type="button" id="lbNextBtn" class="flex-1 py-2 px-3 rounded bg-midnight hover:bg-elevatedNavy border border-peach/25 text-ivoryWhite font-mono text-xs font-bold uppercase cursor-pointer transition-colors">
+              NEXT FRAME →
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       10. TOAST NOTIFICATION FOR CLIPBOARD COPY
+       ======================================================================== -->
+  <div id="toastNotification" role="status" aria-live="polite" class="fixed bottom-6 right-6 z-50 translate-y-24 opacity-0 pointer-events-none transition-all duration-300">
+    <div class="flex items-center gap-3 bg-elevatedNavy border border-peach text-ivoryWhite px-4 py-3 rounded-lg shadow-[0_12px_32px_rgba(0,0,0,0.85)]">
+      <span class="w-2.5 h-2.5 rounded-full bg-peach"></span>
+      <span id="toastMessage" class="font-mono text-xs tracking-wide text-ivoryWhite">Copied to clipboard</span>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       JAVASCRIPT: CANVAS SCENE GENERATOR, DUAL MARQUEES, 3D MONITOR & LIGHTBOX
+       ======================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* ----------------------------------------------------------------------
+         A. HIGH-DETAIL HTML5 CANVAS SCENE GENERATOR (ZERO-ERROR FALLBACKS)
+         Procedurally renders atmospheric 4:5 photographic scenes matching all 6
+         uploaded works and converts them to dataURLs so images never break.
+         ---------------------------------------------------------------------- */
+      function addSubtleFilmGrain(ctx, w, h, alpha) {
+        const grainCanvas = document.createElement('canvas');
+        grainCanvas.width = 160;
+        grainCanvas.height = 160;
+        const gCtx = grainCanvas.getContext('2d');
+        const imgData = gCtx.createImageData(160, 160);
+        const data = imgData.data;
+        for (let i = 0; i < data.length; i += 4) {
+          const v = Math.random() * 255;
+          data[i] = v;
+          data[i + 1] = v;
+          data[i + 2] = v;
+          data[i + 3] = Math.floor(alpha * 255);
+        }
+        gCtx.putImageData(imgData, 0, 0);
+        const pattern = ctx.createPattern(grainCanvas, 'repeat');
+        ctx.save();
+        ctx.fillStyle = pattern;
+        ctx.fillRect(0, 0, w, h);
+        ctx.restore();
+      }
+
+      function generateCanvasScene(index) {
+        const w = 800;
+        const h = 1000;
+        const canvas = document.createElement('canvas');
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext('2d');
+
+        if (index === 0) {
+          // 1. 1000076773.jpg — "Dusk Telemetry & Grid"
+          const sky = ctx.createLinearGradient(0, 0, 0, h);
+          sky.addColorStop(0, '#2A384C');
+          sky.addColorStop(0.35, '#59585A');
+          sky.addColorStop(0.68, '#C88246');
+          sky.addColorStop(0.92, '#F2A950');
+          sky.addColorStop(1, '#D96B27');
+          ctx.fillStyle = sky;
+          ctx.fillRect(0, 0, w, h);
+
+          // Glowing sun pocket behind cloud
+          const sunGlow = ctx.createRadialGradient(290, 440, 10, 290, 440, 240);
+          sunGlow.addColorStop(0, 'rgba(255, 240, 195, 0.95)');
+          sunGlow.addColorStop(0.35, 'rgba(248, 178, 92, 0.55)');
+          sunGlow.addColorStop(1, 'rgba(248, 178, 92, 0)');
+          ctx.fillStyle = sunGlow;
+          ctx.fillRect(0, 180, w, 560);
+
+          // Billowing dark storm clouds with warm rim-light
+          const clouds = [
+            { x: 520, y: 420, r: 210 },
+            { x: 680, y: 500, r: 240 },
+            { x: 370, y: 490, r: 165 },
+            { x: 180, y: 460, r: 150 },
+            { x: 610, y: 740, r: 260 },
+            { x: 430, y: 830, r: 210 }
+          ];
+          // Rim light pass
+          ctx.fillStyle = 'rgba(255, 212, 148, 0.7)';
+          clouds.forEach((c) => {
+            ctx.beginPath();
+            ctx.arc(c.x - 8, c.y - 10, c.r + 6, 0, Math.PI * 2);
+            ctx.fill();
+          });
+          // Dark cloud body pass
+          ctx.fillStyle = '#252B38';
+          clouds.forEach((c) => {
+            ctx.beginPath();
+            ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2);
+            ctx.fill();
+          });
+
+          // Tall Lattice Telecommunications Tower (left-center)
+          ctx.save();
+          ctx.strokeStyle = '#141214';
+          ctx.fillStyle = '#141214';
+          const tx = 262;
+          const topY = 235;
+          const botY = 1000;
+          // Spire needle
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.moveTo(tx, topY - 40);
+          ctx.lineTo(tx, topY + 25);
+          ctx.stroke();
+
+          // Lattice legs + cross bracing
+          const tiers = 16;
+          for (let i = 0; i < tiers; i++) {
+            const t1 = i / tiers;
+            const t2 = (i + 1) / tiers;
+            const y1 = topY + t1 * (botY - topY);
+            const y2 = topY + t2 * (botY - topY);
+            const hw1 = 10 + Math.pow(t1, 1.35) * 44;
+            const hw2 = 10 + Math.pow(t2, 1.35) * 44;
+
+            ctx.lineWidth = 3.2;
+            ctx.beginPath();
+            ctx.moveTo(tx - hw1, y1);
+            ctx.lineTo(tx - hw2, y2);
+            ctx.moveTo(tx + hw1, y1);
+            ctx.lineTo(tx + hw2, y2);
+            ctx.stroke();
+
+            ctx.lineWidth = 1.8;
+            ctx.beginPath();
+            ctx.moveTo(tx - hw1, y1);
+            ctx.lineTo(tx + hw1, y1);
+            ctx.moveTo(tx - hw1, y1);
+            ctx.lineTo(tx + hw2, y2);
+            ctx.moveTo(tx + hw1, y1);
+            ctx.lineTo(tx - hw2, y2);
+            ctx.stroke();
+
+            // Antenna panels
+            if (i === 1 || i === 3 || i === 6) {
+              ctx.fillRect(tx - hw1 - 9, y1, 7, 26);
+              ctx.fillRect(tx + hw1 + 2, y1, 7, 26);
+            }
+          }
+          ctx.restore();
+
+          // Diagonal Power Cables across frame
+          ctx.strokeStyle = 'rgba(18, 16, 18, 0.88)';
+          const wires = [
+            [0, 560, 800, 175, 2.4],
+            [0, 650, 800, 290, 2.2],
+            [0, 745, 800, 395, 2.0],
+            [0, 835, 800, 510, 2.2],
+            [0, 930, 800, 625, 1.8],
+            [180, 1000, 800, 725, 2.1]
+          ];
+          wires.forEach(([x1, y1, x2, y2, lw]) => {
+            ctx.lineWidth = lw;
+            ctx.beginPath();
+            ctx.moveTo(x1, y1);
+            ctx.quadraticCurveTo((x1 + x2) * 0.5, (y1 + y2) * 0.5 + 18, x2, y2);
+            ctx.stroke();
+          });
+
+          // Right-side utility pole silhouette
+          ctx.fillStyle = '#121012';
+          ctx.fillRect(704, 595, 14, 405);
+          ctx.fillRect(682, 625, 58, 7);
+          addSubtleFilmGrain(ctx, w, h, 0.055);
+        } else if (index === 1) {
+          // 2. 1000056970.jpg — "Ascending Stone Archway"
+          const sky = ctx.createLinearGradient(0, 0, 0, 420);
+          sky.addColorStop(0, '#5B728A');
+          sky.addColorStop(1, '#B8C4CE');
+          ctx.fillStyle = sky;
+          ctx.fillRect(0, 0, w, 460);
+
+          // Soft white clouds top-left
+          ctx.fillStyle = 'rgba(242, 244, 246, 0.78)';
+          [
+            [90, 80, 120],
+            [200, 110, 110],
+            [140, 190, 95],
+            [270, 190, 85]
+          ].forEach(([cx, cy, cr]) => {
+            ctx.beginPath();
+            ctx.arc(cx, cy, cr, 0, Math.PI * 2);
+            ctx.fill();
+          });
+
+          // Stepped temple stone structure
+          ctx.fillStyle = '#6A6962';
+          ctx.fillRect(0, 255, w, 745);
+
+          // Left and right stepped stone bastions
+          const leftBlocks = [
+            [0, 255, 220, 745, '#76756D'],
+            [0, 310, 275, 690, '#63625B'],
+            [185, 235, 165, 340, '#57564F']
+          ];
+          const rightBlocks = [
+            [580, 175, 220, 825, '#78776E'],
+            [525, 245, 275, 755, '#64635C'],
+            [450, 235, 165, 340, '#55544E']
+          ];
+          [...leftBlocks, ...rightBlocks].forEach(([bx, by, bw, bh, col]) => {
+            ctx.fillStyle = col;
+            ctx.fillRect(bx, by, bw, bh);
+          });
+
+          // Masonry stone block grid lines
+          ctx.strokeStyle = 'rgba(32, 32, 29, 0.45)';
+          ctx.lineWidth = 2;
+          for (let y = 260; y < 1000; y += 38) {
+            ctx.beginPath();
+            ctx.moveTo(0, y);
+            ctx.lineTo(275, y);
+            ctx.moveTo(525, y);
+            ctx.lineTo(800, y);
+            ctx.stroke();
+          }
+
+          // Central dark stepped archway tunnel
+          ctx.fillStyle = '#252522';
+          ctx.beginPath();
+          ctx.moveTo(275, 1000);
+          ctx.lineTo(335, 340);
+          ctx.lineTo(365, 260);
+          ctx.lineTo(435, 260);
+          ctx.lineTo(465, 340);
+          ctx.lineTo(525, 1000);
+          ctx.closePath();
+          ctx.fill();
+
+          // Bright sky portal at top of stairs
+          ctx.fillStyle = '#9BB8D4';
+          ctx.beginPath();
+          ctx.moveTo(372, 345);
+          ctx.lineTo(382, 308);
+          ctx.lineTo(418, 308);
+          ctx.lineTo(428, 345);
+          ctx.closePath();
+          ctx.fill();
+
+          // Steep converging stone steps
+          for (let s = 0; s < 22; s++) {
+            const t = s / 22;
+            const y = 350 + Math.pow(t, 1.25) * 650;
+            const halfW = 28 + t * 175;
+            ctx.fillStyle = s % 2 === 0 ? '#4B4A44' : '#383732';
+            ctx.fillRect(400 - halfW, y, halfW * 2, 16 + t * 18);
+          }
+
+          // Dual metal handrails
+          ctx.strokeStyle = '#9A9D9E';
+          ctx.lineWidth = 7;
+          ctx.beginPath();
+          ctx.moveTo(348, 415);
+          ctx.lineTo(175, 1000);
+          ctx.moveTo(452, 415);
+          ctx.lineTo(625, 1000);
+          ctx.stroke();
+
+          addSubtleFilmGrain(ctx, w, h, 0.085);
+        } else if (index === 2) {
+          // 3. 1000033249.jpg — "Karst Peak & Teal Zenith"
+          const tealSky = ctx.createLinearGradient(0, 0, w, h * 0.85);
+          tealSky.addColorStop(0, '#0E6B84');
+          tealSky.addColorStop(0.45, '#258796');
+          tealSky.addColorStop(0.85, '#76B3A8');
+          tealSky.addColorStop(1, '#A4C8B4');
+          ctx.fillStyle = tealSky;
+          ctx.fillRect(0, 0, w, h);
+
+          // Wispy diagonal cirrus clouds
+          ctx.fillStyle = 'rgba(220, 240, 232, 0.22)';
+          ctx.beginPath();
+          ctx.ellipse(540, 240, 260, 85, -0.35, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Jagged limestone karst crag on the right
+          ctx.fillStyle = '#B5AE96';
+          ctx.beginPath();
+          ctx.moveTo(340, 1000);
+          ctx.lineTo(385, 760);
+          ctx.lineTo(445, 620);
+          ctx.lineTo(435, 515);
+          ctx.lineTo(465, 395);
+          ctx.lineTo(510, 385);
+          ctx.lineTo(525, 350);
+          ctx.lineTo(585, 350);
+          ctx.lineTo(615, 395);
+          ctx.lineTo(715, 380);
+          ctx.lineTo(775, 420);
+          ctx.lineTo(800, 410);
+          ctx.lineTo(800, 1000);
+          ctx.closePath();
+          ctx.fill();
+
+          // Rock shadow facets
+          ctx.fillStyle = '#7A7662';
+          ctx.beginPath();
+          ctx.moveTo(455, 520);
+          ctx.lineTo(535, 470);
+          ctx.lineTo(585, 560);
+          ctx.lineTo(445, 620);
+          ctx.closePath();
+          ctx.fill();
+
+          // Dark cave recess near summit
+          ctx.fillStyle = '#141916';
+          ctx.beginPath();
+          ctx.ellipse(525, 545, 11, 20, 0.08, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Lush dark green foliage climbing rock face
+          ctx.fillStyle = '#162819';
+          ctx.beginPath();
+          ctx.moveTo(335, 1000);
+          ctx.quadraticCurveTo(420, 740, 565, 635);
+          ctx.quadraticCurveTo(680, 540, 800, 445);
+          ctx.lineTo(800, 1000);
+          ctx.closePath();
+          ctx.fill();
+
+          // Left botanical silhouette
+          ctx.fillStyle = '#1E3322';
+          for (let i = 0; i < 16; i++) {
+            ctx.beginPath();
+            ctx.arc(210 + (i % 4) * 24, 830 + i * 11, 22, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          addSubtleFilmGrain(ctx, w, h, 0.045);
+        } else if (index === 3) {
+          // 4. 1000033247.jpg — "Twin Ridge & Crimson Flora"
+          const sky = ctx.createLinearGradient(0, 0, 0, 520);
+          sky.addColorStop(0, '#0F4C81');
+          sky.addColorStop(0.55, '#4682B4');
+          sky.addColorStop(1, '#9CC6DB');
+          ctx.fillStyle = sky;
+          ctx.fillRect(0, 0, w, 540);
+
+          // Distant blue-green mountain range
+          ctx.fillStyle = '#2B5B6C';
+          ctx.beginPath();
+          ctx.moveTo(0, 520);
+          ctx.lineTo(180, 460);
+          ctx.lineTo(360, 495);
+          ctx.lineTo(540, 455);
+          ctx.lineTo(800, 485);
+          ctx.lineTo(800, 650);
+          ctx.lineTo(0, 650);
+          ctx.closePath();
+          ctx.fill();
+
+          // Twin jagged sunlit limestone peaks in center-distance
+          ctx.fillStyle = '#C9B99B';
+          ctx.beginPath();
+          ctx.moveTo(365, 515);
+          ctx.lineTo(405, 425);
+          ctx.lineTo(435, 430);
+          ctx.lineTo(450, 485);
+          ctx.lineTo(485, 405);
+          ctx.lineTo(515, 420);
+          ctx.lineTo(545, 510);
+          ctx.closePath();
+          ctx.fill();
+
+          // Foreground rocky ridge & dark forest left
+          ctx.fillStyle = '#132A18';
+          ctx.beginPath();
+          ctx.moveTo(0, 210);
+          ctx.lineTo(75, 360);
+          ctx.lineTo(125, 540);
+          ctx.lineTo(0, 620);
+          ctx.closePath();
+          ctx.fill();
+
+          ctx.fillStyle = '#3B362D';
+          ctx.beginPath();
+          ctx.moveTo(0, 740);
+          ctx.lineTo(340, 535);
+          ctx.lineTo(630, 475);
+          ctx.lineTo(800, 520);
+          ctx.lineTo(800, 1000);
+          ctx.lineTo(0, 1000);
+          ctx.closePath();
+          ctx.fill();
+
+          // Soft-focus out-of-focus crimson blossoms & green foliage in foreground
+          ctx.save();
+          ctx.filter = 'blur(9px)';
+          ctx.fillStyle = '#B8291C';
+          [
+            [315, 545, 48],
+            [365, 595, 55],
+            [425, 620, 45],
+            [305, 635, 42]
+          ].forEach(([fx, fy, fr]) => {
+            ctx.beginPath();
+            ctx.arc(fx, fy, fr, 0, Math.PI * 2);
+            ctx.fill();
+          });
+
+          ctx.fillStyle = '#255E22';
+          [
+            [260, 710, 75],
+            [460, 725, 95],
+            [630, 680, 110],
+            [740, 560, 85]
+          ].forEach(([lx, ly, lr]) => {
+            ctx.beginPath();
+            ctx.arc(lx, ly, lr, 0, Math.PI * 2);
+            ctx.fill();
+          });
+          ctx.restore();
+          addSubtleFilmGrain(ctx, w, h, 0.04);
+        } else if (index === 4) {
+          // 5. 1000004291.jpg — "Fluorescent Aisles & Afternoon Glare"
+          // Warm nostalgic ceiling & interior walls
+          ctx.fillStyle = '#8E8878';
+          ctx.fillRect(0, 0, w, 460);
+
+          // Perspective ceiling grid lines
+          ctx.strokeStyle = 'rgba(55, 52, 44, 0.45)';
+          ctx.lineWidth = 2;
+          for (let i = -2; i <= 6; i++) {
+            ctx.beginPath();
+            ctx.moveTo(350, 390);
+            ctx.lineTo(i * 180, 0);
+            ctx.stroke();
+          }
+
+          // Glowing fluorescent tube lights with soft halation
+          const tubes = [
+            [180, 240, 305, 115],
+            [445, 265, 610, 175],
+            [665, 165, 800, 95]
+          ];
+          tubes.forEach(([x1, y1, x2, y2]) => {
+            ctx.save();
+            ctx.shadowColor = '#FFF9E2';
+            ctx.shadowBlur = 28;
+            ctx.strokeStyle = '#FFFDF5';
+            ctx.lineWidth = 10;
+            ctx.beginPath();
+            ctx.moveTo(x1, y1);
+            ctx.lineTo(x2, y2);
+            ctx.stroke();
+            ctx.restore();
+          });
+
+          // Bright afternoon window glare on the right
+          const glare = ctx.createRadialGradient(610, 530, 20, 610, 530, 280);
+          glare.addColorStop(0, 'rgba(255, 250, 232, 0.92)');
+          glare.addColorStop(0.55, 'rgba(235, 224, 196, 0.5)');
+          glare.addColorStop(1, 'rgba(142, 136, 120, 0)');
+          ctx.fillStyle = glare;
+          ctx.fillRect(360, 340, 440, 420);
+
+          // Center concrete pillar
+          ctx.fillStyle = '#ABA492';
+          ctx.fillRect(338, 275, 66, 540);
+
+          // Minimarket shelves, bottled drinks & snacks
+          ctx.fillStyle = '#2B2B2E';
+          ctx.fillRect(0, 430, 338, 350);
+
+          // Blue plastic shopping basket
+          ctx.fillStyle = '#154696';
+          ctx.beginPath();
+          ctx.moveTo(625, 565);
+          ctx.lineTo(790, 580);
+          ctx.lineTo(775, 655);
+          ctx.lineTo(635, 645);
+          ctx.closePath();
+          ctx.fill();
+
+          // Bottled water rows
+          for (let b = 0; b < 14; b++) {
+            ctx.fillStyle = b % 2 === 0 ? '#3E7CB1' : '#79A9D1';
+            ctx.fillRect(375 + b * 28, 635, 18, 44);
+          }
+
+          // Foreground snack counter & red jar lids
+          ctx.fillStyle = '#3A322C';
+          ctx.fillRect(195, 725, 605, 275);
+          ctx.fillStyle = '#9E2A22';
+          ctx.beginPath();
+          ctx.ellipse(635, 910, 72, 28, 0, 0, Math.PI * 2);
+          ctx.fill();
+
+          addSubtleFilmGrain(ctx, w, h, 0.05);
+        } else {
+          // 6. 1000006279.jpg — "Violet Hour Rural Corridor"
+          const duskSky = ctx.createLinearGradient(0, 0, 0, 620);
+          duskSky.addColorStop(0, '#1B2559');
+          duskSky.addColorStop(0.42, '#4A3B7C');
+          duskSky.addColorStop(0.75, '#B85D8E');
+          duskSky.addColorStop(1, '#F28B82');
+          ctx.fillStyle = duskSky;
+          ctx.fillRect(0, 0, w, 630);
+
+          // Soft twilight magenta cloud streak
+          ctx.fillStyle = 'rgba(244, 152, 178, 0.35)';
+          ctx.beginPath();
+          ctx.ellipse(175, 280, 145, 75, -0.3, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Dark rural horizon fields & asphalt road
+          ctx.fillStyle = '#14171A';
+          ctx.fillRect(0, 560, w, 440);
+
+          // Diagonal twilight asphalt road
+          ctx.fillStyle = '#22262E';
+          ctx.beginPath();
+          ctx.moveTo(0, 725);
+          ctx.lineTo(800, 615);
+          ctx.lineTo(800, 705);
+          ctx.lineTo(0, 845);
+          ctx.closePath();
+          ctx.fill();
+
+          // Grassy roadside verge
+          ctx.fillStyle = '#1C261B';
+          ctx.beginPath();
+          ctx.moveTo(0, 845);
+          ctx.lineTo(800, 705);
+          ctx.lineTo(800, 1000);
+          ctx.lineTo(0, 1000);
+          ctx.closePath();
+          ctx.fill();
+
+          // Silhouetted roadside trees
+          ctx.fillStyle = '#0D1013';
+          [
+            [65, 425, 85],
+            [155, 445, 75],
+            [270, 455, 68],
+            [745, 345, 95]
+          ].forEach(([tx, ty, tr]) => {
+            ctx.beginPath();
+            ctx.arc(tx, ty, tr, 0, Math.PI * 2);
+            ctx.fill();
+          });
+
+          // Wooden utility poles & sagging overhead wires
+          ctx.fillStyle = '#0B0D0F';
+          ctx.fillRect(248, 215, 13, 435);
+          ctx.fillRect(274, 350, 9, 290);
+
+          ctx.strokeStyle = 'rgba(12, 14, 18, 0.9)';
+          ctx.lineWidth = 2.4;
+          [
+            [0, 218, 254, 245],
+            [254, 245, 800, 395],
+            [0, 315, 280, 365],
+            [280, 365, 800, 455]
+          ].forEach(([x1, y1, x2, y2]) => {
+            ctx.beginPath();
+            ctx.moveTo(x1, y1);
+            ctx.quadraticCurveTo((x1 + x2) * 0.5, (y1 + y2) * 0.5 + 16, x2, y2);
+            ctx.stroke();
+          });
+
+          addSubtleFilmGrain(ctx, w, h, 0.06);
+        }
+
+        return canvas.toDataURL('image/jpeg', 0.92);
+      }
+
+      /* ----------------------------------------------------------------------
+         B. PHOTOGRAPHY & COLOR GRADING ARCHIVE DATASET (DUAL-LAYER SOURCES)
+         ---------------------------------------------------------------------- */
+      const archiveFrames = [
+        {
+          number: '01',
+          code: 'FRM-01',
+          file: '1000076773.jpg',
+          title: 'DUSK TELEMETRY & GRID',
+          category: 'Telephoto Silhouette & Sunset Grade',
+          notes: 'Golden-amber sunset sky behind dark billowing clouds with glowing rim-light, silhouetting a tall lattice telecommunications tower and diagonal power cables.',
+          fallbackDataUrl: generateCanvasScene(0),
+          activeSrc: null
+        },
+        {
+          number: '02',
+          code: 'FRM-02',
+          file: '1000056970.jpg',
+          title: 'ASCENDING STONE ARCHWAY',
+          category: 'Architectural Symmetry & Film Grain',
+          notes: 'Symmetrical low-angle perspective looking up steep weathered grey-stone temple stairs flanked by handrails toward a narrow stepped stone portal and bright sky.',
+          fallbackDataUrl: generateCanvasScene(1),
+          activeSrc: null
+        },
+        {
+          number: '03',
+          code: 'FRM-03',
+          file: '1000033249.jpg',
+          title: 'KARST PEAK & TEAL ZENITH',
+          category: 'Natural Light & Teal-Cyan Grade',
+          notes: 'Deep cinematic teal-blue sky gradient framing a rugged sun-lit limestone cliff crag with a dark cave recess and climbing dark green foliage.',
+          fallbackDataUrl: generateCanvasScene(2),
+          activeSrc: null
+        },
+        {
+          number: '04',
+          code: 'FRM-04',
+          file: '1000033247.jpg',
+          title: 'TWIN RIDGE & CRIMSON FLORA',
+          category: 'Depth of Field & Landscape Framing',
+          notes: 'High-altitude mountain vista with twin jagged sunlit rock peaks framed in the foreground by soft-focus crimson-red blossoms and sunlit green leaves.',
+          fallbackDataUrl: generateCanvasScene(3),
+          activeSrc: null
+        },
+        {
+          number: '05',
+          code: 'FRM-05',
+          file: '1000004291.jpg',
+          title: 'FLUORESCENT AISLES & GLARE',
+          category: 'Artificial Lighting & Halation Grade',
+          notes: 'Warm nostalgic Indonesian minimarket interior with perspective rows of glowing fluorescent tube lights, blue shopping basket, and afternoon window glare.',
+          fallbackDataUrl: generateCanvasScene(4),
+          activeSrc: null
+        },
+        {
+          number: '06',
+          code: 'FRM-06',
+          file: '1000006279.jpg',
+          title: 'VIOLET HOUR RURAL CORRIDOR',
+          category: 'Blue Hour & Magenta Gradient',
+          notes: 'Twilight blue-hour landscape with a deep indigo-violet upper sky transitioning into a glowing magenta-pink horizon, silhouettes of roadside trees, wooden utility poles, and a quiet asphalt road.',
+          fallbackDataUrl: generateCanvasScene(5),
+          activeSrc: null
+        }
+      ];
+
+      // Initialize activeSrc to canvas dataURL immediately, then probe local .jpg seamlessly
+      archiveFrames.forEach((frame) => {
+        frame.activeSrc = frame.fallbackDataUrl;
+      });
+
+      function syncAllImageElements() {
+        const monitorImg = document.getElementById('monitorPhoto');
+        const currentMonitorIdx = Number(monitorImg.getAttribute('data-frame-idx') || 0);
+        monitorImg.src = archiveFrames[currentMonitorIdx].activeSrc;
+
+        document.querySelectorAll('[data-archive-img]').forEach((imgEl) => {
+          const idx = Number(imgEl.getAttribute('data-archive-img'));
+          if (archiveFrames[idx]) {
+            imgEl.src = archiveFrames[idx].activeSrc;
+          }
+        });
+      }
+
+      // Render canvas fallbacks immediately with zero broken icons
+      syncAllImageElements();
+
+      // Silently probe local relative .jpg files in case user opens HTML next to their photos
+      let localFilesFound = 0;
+      archiveFrames.forEach((frame) => {
+        const probe = new Image();
+        probe.onload = () => {
+          frame.activeSrc = frame.file;
+          localFilesFound++;
+          const statusEl = document.getElementById('photoSourceStatus');
+          if (statusEl) {
+            statusEl.textContent = `MODE: LOCAL .JPG FILES LOADED (${localFilesFound}/6)`;
+          }
+          syncAllImageElements();
+        };
+        probe.onerror = () => {
+          // Keep high-detail canvas dataURL silently without any console/DOM broken image icon
+        };
+        probe.src = frame.file;
+      });
+
+      // Live Multi-File Photo Uploader ("LOAD MY PHOTOS (.JPG)")
+      const localPhotoInput = document.getElementById('localPhotoInput');
+      localPhotoInput.addEventListener('change', (e) => {
+        const files = Array.from(e.target.files || []);
+        if (!files.length) return;
+
+        let matchedCount = 0;
+        const unmatchedFiles = [];
+
+        files.forEach((file) => {
+          const objectUrl = URL.createObjectURL(file);
+          const exactIdx = archiveFrames.findIndex(
+            (item) => item.file.toLowerCase() === file.name.toLowerCase()
+          );
+          if (exactIdx !== -1) {
+            archiveFrames[exactIdx].activeSrc = objectUrl;
+            matchedCount++;
+          } else {
+            unmatchedFiles.push(objectUrl);
+          }
+        });
+
+        // Map any remaining selected files sequentially into slots 01..06
+        let seqPtr = 0;
+        unmatchedFiles.forEach((url) => {
+          while (seqPtr < archiveFrames.length && files.some((f) => f.name.toLowerCase() === archiveFrames[seqPtr].file.toLowerCase())) {
+            seqPtr++;
+          }
+          if (seqPtr < archiveFrames.length) {
+            archiveFrames[seqPtr].activeSrc = url;
+            matchedCount++;
+            seqPtr++;
+          }
+        });
+
+        syncAllImageElements();
+        const statusEl = document.getElementById('photoSourceStatus');
+        if (statusEl) {
+          statusEl.textContent = `MODE: USER UPLOADED PHOTOS (${Math.min(matchedCount, 6)}/6 ACTIVE)`;
+        }
+        showToast(`Loaded ${Math.min(matchedCount, 6)} local photograph(s) into Monitor & Archive`);
+      });
+
+      /* ----------------------------------------------------------------------
+         C. DUAL COUNTER-DIRECTIONAL MARQUEES WITH SCROLL & HOLD ACCELERATION
+         ---------------------------------------------------------------------- */
+      const heroBgMarquee = document.getElementById('heroBgMarquee');
+      const peachTickerTrack = document.getElementById('peachTickerTrack');
+      const peachTickerBanner = document.getElementById('peachTickerBanner');
+
+      heroBgMarquee.innerHTML += heroBgMarquee.innerHTML;
+      peachTickerTrack.innerHTML += peachTickerTrack.innerHTML;
+
+      let bgMarqueeX = 0;
+      let tickerX = -(peachTickerTrack.scrollWidth / 2);
+
+      const BG_SPEED = 0.85;
+      const TICKER_SPEED = 1.45;
+
+      let scrollImpulse = 0;
+      let isHoldingTicker = false;
+      let speedMultiplier = 1;
+
+      window.addEventListener('wheel', (e) => {
+        const boost = Math.min(Math.abs(e.deltaY) * 0.04, 6.5);
+        scrollImpulse = Math.max(scrollImpulse, boost);
+      }, { passive: true });
+
+      let lastTouchY = null;
+      window.addEventListener('touchstart', (e) => {
+        if (e.touches.length === 1) lastTouchY = e.touches[0].clientY;
+      }, { passive: true });
+
+      window.addEventListener('touchmove', (e) => {
+        if (lastTouchY !== null && e.touches.length === 1) {
+          const dy = Math.abs(e.touches[0].clientY - lastTouchY);
+          scrollImpulse = Math.max(scrollImpulse, Math.min(dy * 0.14, 5.5));
+          lastTouchY = e.touches[0].clientY;
+        }
+      }, { passive: true });
+
+      const startHold = () => { isHoldingTicker = true; };
+      const stopHold = () => { isHoldingTicker = false; };
+      peachTickerBanner.addEventListener('mousedown', startHold);
+      window.addEventListener('mouseup', stopHold);
+      peachTickerBanner.addEventListener('touchstart', startHold, { passive: true });
+      window.addEventListener('touchend', stopHold);
+
+      function renderMarquees() {
+        scrollImpulse *= 0.93;
+        if (scrollImpulse < 0.01) scrollImpulse = 0;
+
+        const targetMult = 1 + scrollImpulse + (isHoldingTicker ? 3.6 : 0);
+        speedMultiplier += (targetMult - speedMultiplier) * 0.09;
+
+        // Background Marquee (Scrolling Left)
+        const bgHalf = heroBgMarquee.scrollWidth / 2;
+        bgMarqueeX -= BG_SPEED * (1 + (speedMultiplier - 1) * 0.45);
+        if (Math.abs(bgMarqueeX) >= bgHalf) {
+          bgMarqueeX += bgHalf;
+        }
+        heroBgMarquee.style.transform = `translate3d(${bgMarqueeX.toFixed(2)}px, 0, 0)`;
+
+        // Bottom Tilted Peach Ticker (Scrolling Right)
+        const tickerHalf = peachTickerTrack.scrollWidth / 2;
+        tickerX += TICKER_SPEED * speedMultiplier;
+        if (tickerX >= 0) {
+          tickerX -= tickerHalf;
+        }
+        peachTickerTrack.style.transform = `translate3d(${tickerX.toFixed(2)}px, 0, 0)`;
+
+        requestAnimationFrame(renderMarquees);
+      }
+      requestAnimationFrame(renderMarquees);
+
+      /* ----------------------------------------------------------------------
+         C. HERO 3D MONITOR: TILT PARALLAX, FRAME SWITCHER & LUT SWITCHER
+         ---------------------------------------------------------------------- */
+      const monitorCard = document.getElementById('monitorCard');
+      const monitorGlare = document.getElementById('monitorGlare');
+      const monitorPhoto = document.getElementById('monitorPhoto');
+      const monitorFrameCode = document.getElementById('monitorFrameCode');
+      const monitorTitle = document.getElementById('monitorTitle');
+      const monitorLutReadout = document.getElementById('monitorLutReadout');
+      const monitorTimecode = document.getElementById('monitorTimecode');
+      const framePills = document.querySelectorAll('.frame-pill');
+      const lutButtons = document.querySelectorAll('.lut-btn');
+
+      const MAX_TILT = 12;
+
+      function tiltMonitor(clientX, clientY) {
+        const rect = monitorCard.getBoundingClientRect();
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height / 2;
+
+        const normX = Math.max(-1, Math.min(1, (clientX - cx) / (rect.width / 2)));
+        const normY = Math.max(-1, Math.min(1, (clientY - cy) / (rect.height / 2)));
+
+        const rotY = normX * MAX_TILT;
+        const rotX = -normY * MAX_TILT;
+
+        monitorCard.style.transform = `rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) scale3d(1.015, 1.015, 1.015)`;
+
+        const gx = ((normX + 1) / 2) * 100;
+        const gy = ((normY + 1) / 2) * 100;
+        monitorGlare.style.background = `radial-gradient(circle at ${gx}% ${gy}%, rgba(252, 224, 189, 0.24), transparent 65%)`;
+      }
+
+      function resetMonitorTilt() {
+        monitorCard.style.transition = 'transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease';
+        monitorCard.style.transform = 'rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
+      }
+
+      monitorCard.addEventListener('mouseenter', () => {
+        monitorCard.style.transition = 'transform 0.1s ease-out, border-color 0.3s ease';
+      });
+      monitorCard.addEventListener('mousemove', (e) => tiltMonitor(e.clientX, e.clientY));
+      monitorCard.addEventListener('mouseleave', resetMonitorTilt);
+
+      monitorCard.addEventListener('touchmove', (e) => {
+        if (e.touches.length > 0) {
+          monitorCard.style.transition = 'transform 0.08s ease-out';
+          tiltMonitor(e.touches[0].clientX, e.touches[0].clientY);
+        }
+      }, { passive: true });
+      monitorCard.addEventListener('touchend', resetMonitorTilt);
+
+      // Frame Selector (01 through 06)
+      framePills.forEach((pill) => {
+        pill.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const idx = Number(pill.getAttribute('data-frame'));
+          const data = archiveFrames[idx];
+          if (!data) return;
+
+          framePills.forEach((p) => {
+            p.classList.remove('active', 'bg-peach', 'text-midnight', 'border-peach');
+            p.classList.add('bg-midnight', 'text-lavenderSlate', 'border-peach/20');
+          });
+          pill.classList.remove('bg-midnight', 'text-lavenderSlate', 'border-peach/20');
+          pill.classList.add('active', 'bg-peach', 'text-midnight', 'border-peach');
+
+          monitorPhoto.setAttribute('data-frame-idx', String(idx));
+          monitorPhoto.src = data.activeSrc;
+          monitorPhoto.alt = `${data.title} — ${data.category}`;
+          monitorFrameCode.textContent = `${data.code} // ${data.file.toUpperCase()}`;
+          monitorTitle.textContent = data.title;
+        });
+      });
+
+      // LUT Grade Switcher (FINAL GRADE, RAW LOG, PEACH WARMTH, NAVY SHADOW)
+      lutButtons.forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const lutClass = btn.getAttribute('data-lut');
+          const lutName = btn.getAttribute('data-lut-name');
+
+          lutButtons.forEach((b) => {
+            b.classList.remove('active', 'bg-peach', 'text-midnight', 'border-peach');
+            b.classList.add('bg-midnight', 'text-lavenderSlate', 'border-peach/20');
+          });
+          btn.classList.remove('bg-midnight', 'text-lavenderSlate', 'border-peach/20');
+          btn.classList.add('active', 'bg-peach', 'text-midnight', 'border-peach');
+
+          monitorPhoto.classList.remove('lut-final', 'lut-raw', 'lut-peach', 'lut-navy');
+          monitorPhoto.classList.add(lutClass);
+          monitorLutReadout.textContent = `LUT: ${lutName}`;
+        });
+      });
+
+      // Live Timecode Ticker inside Hero Monitor
+      let tcFrames = 8;
+      let tcSec = 22;
+      let tcMin = 14;
+      setInterval(() => {
+        tcFrames++;
+        if (tcFrames >= 24) {
+          tcFrames = 0;
+          tcSec++;
+          if (tcSec >= 60) {
+            tcSec = 0;
+            tcMin = (tcMin + 1) % 60;
+          }
+        }
+        const pad = (n) => String(n).padStart(2, '0');
+        monitorTimecode.textContent = `TC 01:${pad(tcMin)}:${pad(tcSec)}:${pad(tcFrames)} • DAVINCI YRGB`;
+      }, 42);
+
+      /* ----------------------------------------------------------------------
+         D. LIGHTBOX MODAL WITH "GRADED LOOK" VS "UNPROCESSED LOG VIEW" TOGGLE
+         ---------------------------------------------------------------------- */
+      const lightboxModal = document.getElementById('lightboxModal');
+      const closeLightboxBtn = document.getElementById('closeLightboxBtn');
+      const lbFrameBadge = document.getElementById('lbFrameBadge');
+      const lbFileName = document.getElementById('lbFileName');
+      const lbImage = document.getElementById('lbImage');
+      const lbCategory = document.getElementById('lbCategory');
+      const lbTitle = document.getElementById('lbTitle');
+      const lbNotes = document.getElementById('lbNotes');
+      const lbGradedBtn = document.getElementById('lbGradedBtn');
+      const lbLogBtn = document.getElementById('lbLogBtn');
+      const lbPrevBtn = document.getElementById('lbPrevBtn');
+      const lbNextBtn = document.getElementById('lbNextBtn');
+      const galleryCards = document.querySelectorAll('.gallery-card');
+
+      let activeLightboxIdx = 0;
+
+      function setLightboxGradeMode(isLog) {
+        if (isLog) {
+          lbImage.classList.remove('lut-final');
+          lbImage.classList.add('lut-raw');
+          lbLogBtn.classList.remove('bg-midnight', 'text-lavenderSlate', 'border-peach/25');
+          lbLogBtn.classList.add('bg-peach', 'text-midnight', 'border-peach');
+          lbGradedBtn.classList.remove('bg-peach', 'text-midnight', 'border-peach');
+          lbGradedBtn.classList.add('bg-midnight', 'text-lavenderSlate', 'border-peach/25');
+        } else {
+          lbImage.classList.remove('lut-raw');
+          lbImage.classList.add('lut-final');
+          lbGradedBtn.classList.remove('bg-midnight', 'text-lavenderSlate', 'border-peach/25');
+          lbGradedBtn.classList.add('bg-peach', 'text-midnight', 'border-peach');
+          lbLogBtn.classList.remove('bg-peach', 'text-midnight', 'border-peach');
+          lbLogBtn.classList.add('bg-midnight', 'text-lavenderSlate', 'border-peach/25');
+        }
+      }
+
+      function openLightbox(index) {
+        activeLightboxIdx = (index + archiveFrames.length) % archiveFrames.length;
+        const item = archiveFrames[activeLightboxIdx];
+
+        lbFrameBadge.textContent = item.code;
+        lbFileName.textContent = item.file;
+        lbImage.src = item.activeSrc;
+        lbImage.alt = `${item.title} — ${item.category}`;
+        lbCategory.textContent = item.category;
+        lbTitle.textContent = item.title;
+        lbNotes.textContent = item.notes;
+
+        setLightboxGradeMode(false);
+        lightboxModal.classList.remove('hidden');
+        lightboxModal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeLightbox() {
+        lightboxModal.classList.add('hidden');
+        lightboxModal.classList.remove('flex');
+        document.body.style.overflow = '';
+      }
+
+      galleryCards.forEach((card) => {
+        card.addEventListener('click', () => {
+          const idx = Number(card.getAttribute('data-index'));
+          openLightbox(idx);
+        });
+      });
+
+      closeLightboxBtn.addEventListener('click', closeLightbox);
+      lightboxModal.addEventListener('click', (e) => {
+        if (e.target === lightboxModal) closeLightbox();
+      });
+
+      lbGradedBtn.addEventListener('click', () => setLightboxGradeMode(false));
+      lbLogBtn.addEventListener('click', () => setLightboxGradeMode(true));
+      lbPrevBtn.addEventListener('click', () => openLightbox(activeLightboxIdx - 1));
+      lbNextBtn.addEventListener('click', () => openLightbox(activeLightboxIdx + 1));
+
+      window.addEventListener('keydown', (e) => {
+        if (lightboxModal.classList.contains('hidden')) return;
+        if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'ArrowLeft') openLightbox(activeLightboxIdx - 1);
+        if (e.key === 'ArrowRight') openLightbox(activeLightboxIdx + 1);
+      });
+
+      /* ----------------------------------------------------------------------
+         E. PROJECTS & EXPERIENCE FILTER TABS
+         ---------------------------------------------------------------------- */
+      const filterBtns = document.querySelectorAll('.proj-filter-btn');
+      const projectCards = document.querySelectorAll('.project-card');
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const filter = btn.getAttribute('data-filter');
+
+          filterBtns.forEach((b) => {
+            b.classList.remove('active', 'bg-peach', 'text-midnight', 'border-peach');
+            b.classList.add('bg-deepNavy', 'text-lavenderSlate', 'border-peach/20');
+          });
+          btn.classList.remove('bg-deepNavy', 'text-lavenderSlate', 'border-peach/20');
+          btn.classList.add('active', 'bg-peach', 'text-midnight', 'border-peach');
+
+          projectCards.forEach((card) => {
+            const cat = card.getAttribute('data-category');
+            if (filter === 'all' || cat === filter) {
+              card.classList.remove('hidden');
+            } else {
+              card.classList.add('hidden');
+            }
+          });
+        });
+      });
+
+      /* ----------------------------------------------------------------------
+         F. ONE-CLICK CLIPBOARD COPY & TOAST NOTIFICATION
+         ---------------------------------------------------------------------- */
+      const copyButtons = document.querySelectorAll('.copy-btn');
+      const toastEl = document.getElementById('toastNotification');
+      const toastMsgEl = document.getElementById('toastMessage');
+      let toastTimer = null;
+
+      function showToast(msg) {
+        toastMsgEl.textContent = msg;
+        toastEl.classList.remove('translate-y-24', 'opacity-0');
+        toastEl.classList.add('translate-y-0', 'opacity-100');
+
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastEl.classList.remove('translate-y-0', 'opacity-100');
+          toastEl.classList.add('translate-y-24', 'opacity-0');
+        }, 2800);
+      }
+
+      copyButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const val = btn.getAttribute('data-copy');
+          const label = btn.getAttribute('data-label') || 'Item';
+          const tempArea = document.createElement('textarea');
+          tempArea.value = val;
+          tempArea.setAttribute('readonly', '');
+          tempArea.style.position = 'fixed';
+          tempArea.style.opacity = '0';
+          document.body.appendChild(tempArea);
+          tempArea.select();
+          try {
+            document.execCommand('copy');
+          } catch (err) {
+            console.error('Copy command failed', err);
+          }
+          document.body.removeChild(tempArea);
+          showToast(`${label} copied: ${val}`);
+        });
+      });
+
+      /* ----------------------------------------------------------------------
+         G. RESPONSIVE MOBILE NAVIGATION TOGGLE
+         ---------------------------------------------------------------------- */
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const mobileNavPanel = document.getElementById('mobileNavPanel');
+      const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+      mobileMenuBtn.addEventListener('click', () => {
+        const isHidden = mobileNavPanel.classList.contains('hidden');
+        mobileNavPanel.classList.toggle('hidden');
+        mobileMenuBtn.setAttribute('aria-expanded', String(isHidden));
+      });
+
+      mobileNavLinks.forEach((link) => {
+        link.addEventListener('click', () => {
+          mobileNavPanel.classList.add('hidden');
+          mobileMenuBtn.setAttribute('aria-expanded', 'false');
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
+```
