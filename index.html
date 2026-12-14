@@ -361,7 +361,7 @@
                   <!-- Top HUD Readout -->
                   <div class="flex items-center justify-between font-mono text-[10px] text-peach tracking-wider">
                     <span id="monitorFrameCode" class="bg-midnight/75 px-2 py-0.5 rounded border border-peach/25">
-                      FRM-01 // 1000076769.jpeg
+                      FRM-01 // 1000076773.JPG
                     </span>
                     <span id="monitorLutReadout" class="bg-midnight/75 px-2 py-0.5 rounded border border-peach/25">
                       LUT: FINAL GRADE
@@ -711,7 +711,7 @@
               </div>
 
               <div class="mt-6 pt-4 border-t border-peach/15 flex items-center justify-between">
-                <span class="font-mono text-xs text-lavenderSlate">FILE // 1000006279.JPG</span>
+                <span class="font-mono text-xs text-lavenderSlate">FILE // GENERATED PREVIEW</span>
                 <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-peach text-midnight font-mono text-xs font-bold uppercase group-hover:bg-goldPeach transition-colors">
                   OPEN LIGHTBOX ↗
                 </span>
@@ -1944,7 +1944,7 @@
         {
           number: '06',
           code: 'FRM-06',
-          file: '1000006279.jpg',
+          file: '',
           title: 'VIOLET HOUR RURAL CORRIDOR',
           category: 'Blue Hour & Magenta Gradient',
           notes: 'Twilight blue-hour landscape with a deep indigo-violet upper sky transitioning into a glowing magenta-pink horizon, silhouettes of roadside trees, wooden utility poles, and a quiet asphalt road.',
@@ -1977,6 +1977,7 @@
       // Silently probe local relative .jpg files in case user opens HTML next to their photos
       let localFilesFound = 0;
       archiveFrames.forEach((frame) => {
+        if (!frame.file) return;
         const probe = new Image();
         probe.onload = () => {
           frame.activeSrc = frame.file;
